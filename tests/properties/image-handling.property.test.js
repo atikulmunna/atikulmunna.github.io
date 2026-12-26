@@ -31,7 +31,9 @@ describe('Property 14: Image Lazy Loading', () => {
         (index) => {
           const image = images[index];
           const loadingMode = image.getAttribute('loading');
-          return loadingMode === 'lazy';
+          // The hero is the first screen, so its images may load at once if marked high priority.
+          const firstScreen = Boolean(image.closest('.hero')) && image.getAttribute('fetchpriority') === 'high';
+          return loadingMode === 'lazy' || firstScreen;
         }
       ),
       propertyTestConfig
