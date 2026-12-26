@@ -172,10 +172,10 @@ if (notch && !notch.hasAttribute('data-later')) setupNotch(notch);
 // which splits in half and tumbles away before popping back, and the rocket
 // carries on off the screen. Focus moves to the page heading. With reduced
 // motion there is no launch: the page simply goes to the top.
-const ROCKET = '<svg viewBox="0 0 24 32" aria-hidden="true">'
-  + '<g class="flame"><path d="M10 21.4h4c0 3.1-1 5.7-2 8.2-1-2.5-2-5.1-2-8.2z" fill="#ff9f0a"/><path d="M11 21.4h2c0 1.9-.5 3.4-1 4.9-.5-1.5-1-3-1-4.9z" fill="#ffd60a"/></g>'
-  + '<path fill="currentColor" fill-rule="evenodd" d="M12 1.6c3.4 2.6 5 6.4 5 11.2V19.4H7v-6.6C7 8 8.6 4.2 12 1.6zM14.1 10a2.1 2.1 0 1 0-4.2 0 2.1 2.1 0 1 0 4.2 0z"/>'
-  + '<path fill="currentColor" d="M6.3 14.9 3.6 18.2v3.5l3.2-2.2zM17.7 14.9l2.7 3.3v3.5l-3.2-2.2zM9.6 20.2h4.8l-.7 1.6H10.3z"/></svg>';
+// The rocket is a layer of glass cut to the rocket's shape (css/style.css),
+// with its flame drawn separately so the cut-out doesn't hide it.
+const ROCKET = '<span class="ship-glass"></span><svg class="ship-flame" viewBox="0 0 24 32" aria-hidden="true">'
+  + '<g class="flame"><path d="M10 21.4h4c0 3.1-1 5.7-2 8.2-1-2.5-2-5.1-2-8.2z" fill="#ff9f0a"/><path d="M11 21.4h2c0 1.9-.5 3.4-1 4.9-.5-1.5-1-3-1-4.9z" fill="#ffd60a"/></g></svg>';
 const toTop = Object.assign(document.createElement('button'), { className: 'to-top', type: 'button', innerHTML: `<span class="to-top-ship">${ROCKET}</span>` });
 toTop.setAttribute('aria-label', 'Back to top');
 document.body.append(toTop);
@@ -268,7 +268,7 @@ toTop.addEventListener('click', () => {
   launching = true;
   // The flying rocket starts exactly where the floating one is, so the swap
   // can't be seen.
-  const ship = $('svg', toTop).getBoundingClientRect();
+  const ship = $('.to-top-ship', toTop).getBoundingClientRect();
   const x = ship.left + ship.width / 2;
   const y = ship.top + ship.height / 2;
   const at = (el, top) => { el.style.left = `${x}px`; el.style.top = `${top}px`; document.body.append(el); return el; };

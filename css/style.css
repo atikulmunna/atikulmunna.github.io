@@ -200,23 +200,44 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Back to top ---------- */
 
-/* A rocket silhouette in the text colour, floating in the corner with no
-   container; it springs in past the first screen (js/app.js), bobs gently, and
+/* A glass rocket floating in the corner with no container; it springs in past the first screen (js/app.js), bobs gently, and
    lights its engine under the pointer. The button keeps a 44px tap area. */
 .to-top { position: fixed; z-index: 15; right: 18px; bottom: 14px; display: grid; place-items: center; width: 50px; height: 62px; border-radius: 12px; color: var(--ink); opacity: 0; translate: 0 18px; pointer-events: none; transition: opacity .3s, translate .55s var(--spring); }
 .to-top.on { opacity: 1; translate: 0; pointer-events: auto; }
 .to-top.launching { opacity: 0; transition: none; }
-.to-top-ship { display: block; width: 32px; height: 43px; animation: hover-float 3.2s ease-in-out infinite; }
-.to-top svg, .rocket svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.to-top svg { filter: drop-shadow(0 6px 6px rgb(20 24 32 / .14)); transition: translate .45s var(--spring); }
-.to-top:focus-visible svg { translate: 0 -3px; }
-@media (hover: hover) { .to-top:hover svg { translate: 0 -3px; } }
+.to-top-ship { position: relative; display: block; width: 32px; height: 43px; animation: hover-float 3.2s ease-in-out infinite; transition: translate .45s var(--spring); }
+.to-top:focus-visible .to-top-ship { translate: 0 -3px; }
+@media (hover: hover) { .to-top:hover .to-top-ship { translate: 0 -3px; } }
+/* A soft shadow on the ground beneath, breathing with the bob. */
+.to-top::before { content: ''; position: absolute; bottom: 3px; left: 50%; width: 22px; height: 6px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 24 32 / .3), rgb(20 24 32 / 0)); animation: shadow-breathe 3.2s ease-in-out infinite; }
+:root[data-theme=dark] .to-top::before { background: radial-gradient(closest-side, rgb(0 0 0 / .7), rgb(0 0 0 / 0)); }
+@keyframes shadow-breathe { 50% { scale: .78; opacity: .7; } }
+/* The rocket in liquid glass, like the notch: the page blurred and
+   colour-boosted through a tint, a glossy highlight down the curved body, a
+   bright rim, and a porthole. It is one layer cut to the rocket's shape by a
+   mask; the flame is drawn on top, outside the cut-out. */
+.ship-glass {
+  --tint: linear-gradient(rgb(44 44 50 / .58), rgb(14 14 16 / .7));
+  --gloss: linear-gradient(90deg, rgb(255 255 255 / 0) 22%, rgb(255 255 255 / .42) 33%, rgb(255 255 255 / .08) 45%, rgb(255 255 255 / 0) 58%, rgb(255 255 255 / .12) 74%, rgb(255 255 255 / 0) 82%);
+  --porthole: radial-gradient(circle at 50% 31.2%, rgb(214 236 255 / .95) 0 1.7px, rgb(255 255 255 / .2) 2.1px, rgb(255 255 255 / .55) 2.4px 2.9px, rgb(255 255 255 / 0) 3.3px);
+  position: absolute;
+  inset: 0;
+  background: var(--porthole), var(--gloss), var(--tint);
+  -webkit-backdrop-filter: blur(10px) saturate(200%);
+  backdrop-filter: blur(10px) saturate(200%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12 1.6c3.4 2.6 5 6.4 5 11.2V19.4H7v-6.6C7 8 8.6 4.2 12 1.6z'/%3E%3Cpath d='M6.3 14.9 3.6 18.2v3.5l3.2-2.2zM17.7 14.9l2.7 3.3v3.5l-3.2-2.2zM9.6 20.2h4.8l-.7 1.6H10.3z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12 1.6c3.4 2.6 5 6.4 5 11.2V19.4H7v-6.6C7 8 8.6 4.2 12 1.6z'/%3E%3Cpath d='M6.3 14.9 3.6 18.2v3.5l3.2-2.2zM17.7 14.9l2.7 3.3v3.5l-3.2-2.2zM9.6 20.2h4.8l-.7 1.6H10.3z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.ship-glass::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(255 255 255 / .8), rgb(255 255 255 / .18) 55%, rgb(255 255 255 / .45)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32' fill='none' stroke='%23000' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M12 1.6c3.4 2.6 5 6.4 5 11.2V19.4H7v-6.6C7 8 8.6 4.2 12 1.6z'/%3E%3Cpath d='M6.3 14.9 3.6 18.2v3.5l3.2-2.2zM17.7 14.9l2.7 3.3v3.5l-3.2-2.2zM9.6 20.2h4.8l-.7 1.6H10.3z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32' fill='none' stroke='%23000' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M12 1.6c3.4 2.6 5 6.4 5 11.2V19.4H7v-6.6C7 8 8.6 4.2 12 1.6z'/%3E%3Cpath d='M6.3 14.9 3.6 18.2v3.5l3.2-2.2zM17.7 14.9l2.7 3.3v3.5l-3.2-2.2zM9.6 20.2h4.8l-.7 1.6H10.3z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+:root[data-theme=dark] .ship-glass { --tint: linear-gradient(rgb(70 72 80 / .55), rgb(30 31 36 / .7)); }
+.ship-flame { position: absolute; inset: 0; }
 .to-top .flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.3); transition: opacity .2s, transform .3s var(--spring); }
 .to-top:focus-visible .flame { opacity: 1; transform: none; }
 @media (hover: hover) { .to-top:hover .flame { opacity: 1; transform: none; } }
 @keyframes hover-float { 50% { transform: translateY(-3px); } }
 /* The launched rocket, the same shape, with its flame flickering. */
-.rocket { position: fixed; z-index: 30; width: 32px; height: 43px; color: var(--ink); pointer-events: none; }
+.rocket { position: fixed; z-index: 30; width: 32px; height: 43px; pointer-events: none; }
+.ship-flame { display: block; width: 100%; height: 100%; overflow: visible; }
 .rocket .flame { transform-box: fill-box; transform-origin: 50% 0; animation: flame .08s ease-in-out infinite alternate; }
 @keyframes flame { to { transform: scale(.88, 1.3); } }
 /* Launch smoke: each puff fades to nothing at its edge, so overlapping puffs
@@ -224,7 +245,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    on the dark one, where it should glow rather than show its shape. */
 .smoke { position: fixed; z-index: 29; border-radius: 50%; background: radial-gradient(circle closest-side, rgb(204 206 212 / .85), rgb(214 216 222 / .5) 45%, rgb(222 224 230 / 0)); pointer-events: none; }
 :root[data-theme=dark] .smoke { background: radial-gradient(circle closest-side, rgb(178 180 188 / .42), rgb(160 162 170 / .22) 45%, rgb(150 152 160 / 0)); }
-:root[data-theme=dark] .to-top svg { filter: drop-shadow(0 6px 8px rgb(0 0 0 / .5)); }
 /* The clash: the theme icon's two halves, and the sparks where the rocket hits. */
 .icon-half { position: fixed; z-index: 31; transform-origin: 50% 100%; pointer-events: none; }
 .spark { position: fixed; z-index: 31; width: 4px; height: 4px; border-radius: 50%; background: #ff9f0a; box-shadow: 0 0 6px #ffd60a; pointer-events: none; }
