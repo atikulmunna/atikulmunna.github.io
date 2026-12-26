@@ -359,6 +359,21 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 .md .mermaid svg { display: inline-block; }
 .md .mermaid:not([data-processed]) { display: block; white-space: pre; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
 
+/* ---------- Publication pages (publications/*.html) ---------- */
+
+.pub-head { margin-top: 28px; }
+.eyebrow { font-size: 16px; color: var(--graphite); }
+.pub-head h1 { max-width: 18em; margin-top: 10px; font-size: clamp(36px, 4.6vw, 60px); font-weight: 300; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.venue { margin-top: 16px; font-size: clamp(18px, 1.6vw, 21px); color: var(--graphite); }
+.pub-head .actions { margin-top: 26px; }
+.notice { display: flex; align-items: flex-start; gap: 14px; max-width: 720px; margin-top: 40px; padding: 18px 20px; border-radius: 20px; background: var(--mist); font-size: 16px; color: var(--graphite); }
+.notice svg { flex: none; margin-top: 3px; color: var(--ink); }
+.notice-title { font-weight: 500; color: var(--ink); }
+.notice p + p { margin-top: 4px; }
+.md .note { font-size: 16px; color: var(--graphite); }
+.md .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.md .tags li { margin: 0; padding: 4px 12px; border-radius: 99px; background: var(--mist); font-size: 15px; }
+
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1180px) {
