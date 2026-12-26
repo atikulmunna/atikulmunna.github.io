@@ -81,3 +81,32 @@ describe('The theme switch', () => {
   });
 });
 
+
+describe('Back to top', () => {
+  const button = () => $('.to-top');
+  const scrollToY = (y) => {
+    Object.defineProperty(window, 'scrollY', { value: y, configurable: true });
+    window.dispatchEvent(new Event('scroll'));
+  };
+
+  test('stays hidden, and out of the tab order, on the first screen', () => {
+    scrollToY(0);
+    expect(button().classList.contains('on')).toBe(false);
+    expect(button().inert).toBe(true);
+  });
+
+  test('appears once you scroll past the first screen', () => {
+    scrollToY(window.innerHeight * 2);
+    expect(button().classList.contains('on')).toBe(true);
+    expect(button().inert).toBe(false);
+    expect(button().getAttribute('aria-label')).toBe('Back to top');
+  });
+
+  test('goes back to the top and moves focus to the heading', () => {
+    window.scrollTo = jest.fn();
+    scrollToY(window.innerHeight * 2);
+    button().click();
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0 });
+    expect(document.activeElement).toBe($('h1'));
+  });
+});

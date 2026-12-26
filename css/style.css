@@ -99,10 +99,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- The notch ---------- */
 
 .notch { display: none; }
+/* The notch's corner radius, animated as it opens. */
+@property --r { syntax: '<length>'; inherits: true; initial-value: 12px; }
 .js .notch {
   --w: 168px;
   --h: 32px;
+  --r: 12px;
   --ear: 8px;
+  /* Liquid glass: a light, slightly graded tint over the page, blurred and
+     colour-boosted, still dark enough for white text over a white page. */
+  --tint: linear-gradient(rgb(30 30 34 / .56), rgb(12 12 14 / .66));
+  --frost: blur(22px) saturate(210%) brightness(.96);
   display: block;
   position: fixed;
   z-index: 20;
@@ -111,31 +118,55 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   width: var(--w);
   height: var(--h);
   translate: -50%;
-  /* Frosted glass: dark enough for white text, with the page blurred behind it. */
-  --glass: rgb(16 16 18 / .76);
-  background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14);
   color: #fff;
-  border-radius: 0 0 12px 12px;
-  transition: width .52s var(--spring), height .52s var(--spring), border-radius .3s;
+  transition: width .52s var(--spring), height .52s var(--spring), --r .3s;
 }
+.notch:not([data-view=closed]) { --r: 28px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .js .notch { --glass: rgb(16 16 18 / .94); }
+  .js .notch { --tint: linear-gradient(rgb(16 16 18 / .94), rgb(16 16 18 / .94)); }
 }
-:root[data-theme=dark] .notch { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
-/* The curves where the notch meets the top of the screen. */
-.notch::before, .notch::after { content: ''; position: absolute; top: 0; width: var(--ear); height: var(--ear); }
-.notch::before { right: 100%; background: radial-gradient(circle at 0 100%, #0000 calc(var(--ear) - .5px), var(--glass) var(--ear)); }
-.notch::after { left: 100%; background: radial-gradient(circle at 100% 100%, #0000 calc(var(--ear) - .5px), var(--glass) var(--ear)); }
-.notch:not([data-view=closed]) { border-radius: 0 0 28px 28px; }
+/* The glass is one layer over the body and both ears (the curves where the
+   notch meets the top of the screen), cut to shape by a mask, so the blur and
+   tint run unbroken into the ears. Neighbouring mask pieces overlap by 1px so
+   no hairline shows where they meet. */
+.notch::before {
+  --shape:
+    radial-gradient(circle at 0 100%, #0000 calc(var(--ear) - .5px), #000 var(--ear)) left top / calc(var(--ear) + 1px) var(--ear) no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 calc(var(--ear) - .5px), #000 var(--ear)) right top / calc(var(--ear) + 1px) var(--ear) no-repeat,
+    linear-gradient(#000 0 0) center top / calc(100% - 2 * var(--ear)) calc(100% - var(--r) + 1px) no-repeat,
+    linear-gradient(#000 0 0) center bottom / calc(100% - 2 * var(--ear) - 2 * var(--r) + 2px) var(--r) no-repeat,
+    radial-gradient(circle closest-side, #000 calc(100% - 1px), #0000) left var(--ear) bottom 0 / calc(2 * var(--r)) calc(2 * var(--r)) no-repeat,
+    radial-gradient(circle closest-side, #000 calc(100% - 1px), #0000) right var(--ear) bottom 0 / calc(2 * var(--r)) calc(2 * var(--r)) no-repeat;
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--ear) * -1);
+  background: var(--tint);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  -webkit-mask: var(--shape);
+  mask: var(--shape);
+}
+/* A soft highlight along the bottom edge and round the corners, like light
+   caught in the glass, and a faint shadow beneath. It stays off the top, where
+   the ears join, so no line shows there. */
+.notch::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 0 0 var(--r) var(--r); box-shadow: inset 0 -1px 0 rgb(255 255 255 / .22), inset 0 -10px 14px -12px rgb(255 255 255 / .2), 0 10px 24px -14px rgb(0 0 0 / .45); pointer-events: none; }
+:root[data-theme=dark] .notch::after { box-shadow: inset 0 -1px 0 rgb(255 255 255 / .2), inset 0 -10px 14px -12px rgb(255 255 255 / .14), 0 10px 24px -14px rgb(0 0 0 / .7); }
 .notch :focus-visible { outline-color: #6aa6ff; }
 
 .notch-face { position: absolute; top: 0; left: 50%; translate: -50%; height: 32px; transition: opacity .2s; }
-.face-inner { display: flex; justify-content: center; align-items: center; gap: 8px; min-width: 64px; height: 32px; padding: 0 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.face-inner { display: flex; justify-content: center; align-items: center; gap: 8px; min-width: 64px; height: 32px; padding: 0 14px; font-size: 14px; font-weight: 500; white-space: nowrap; clip-path: inset(0 -64px); }
+/* The label's words fly in and out (js/app.js): they share one grid cell, and
+   the face clips them at the notch's top and bottom edges. */
+.face-label { position: relative; display: inline-grid; justify-items: center; }
+.face-word { grid-area: 1 / 1; }
+.face-word.leaving { position: absolute; top: 0; left: 50%; translate: -50% 0; }
 .face-dot { display: block; width: 7px; height: 7px; border-radius: 50%; background: #34c759; }
 .face-icon { display: none; flex: none; }
+/* As the dot and the menu icon swap, the incoming one pops in; the outgoing one
+   goes at once. */
+.face-dot, .face-icon { transition: opacity .3s, scale .45s var(--spring); }
+@starting-style { .face-dot, .face-icon { opacity: 0; scale: .4; } }
 .notch[data-section] .face-dot { display: none; }
 .notch[data-section] .face-icon { display: block; }
 
@@ -154,14 +185,43 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .notch:not([data-view=closed]) .notch-face { opacity: 0; pointer-events: none; }
 .notch-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
 .notch-links a { display: block; padding: 9px 12px; border-radius: 12px; font-size: 16px; font-weight: 500; line-height: 22px; text-decoration: none; }
-.notch-links a:hover, .notch-links a.here { background: rgb(255 255 255 / .1); }
+.notch-links a:hover, .notch-links a.here { background: rgb(255 255 255 / .1); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 .5px rgb(255 255 255 / .06); }
 .notch-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 4px 2px; border-top: 1px solid rgb(255 255 255 / .12); }
-.notch-close { padding: 5px 14px; border-radius: 99px; background: rgb(255 255 255 / .14); font-size: 15px; font-weight: 500; line-height: 1.4; }
+.notch-close { padding: 5px 14px; border-radius: 99px; background: rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 0 0 .5px rgb(255 255 255 / .08); font-size: 15px; font-weight: 500; line-height: 1.4; }
 .notch-close:hover { background: rgb(255 255 255 / .22); }
-.notch-cta { padding: 5px 16px; border-radius: 99px; background: #fff; color: #000; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+.notch-cta { padding: 5px 16px; border-radius: 99px; background: #fff; box-shadow: inset 0 -1px 0 rgb(0 0 0 / .1), 0 4px 12px -6px rgb(0 0 0 / .45); color: #000; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; }
 .notch-cta:hover { background: #d9dbe0; }
 .notch-close:focus-visible, .notch-cta:focus-visible { border-radius: 99px; }
 .notch-readme .face-icon { display: block; }
+
+/* ---------- Back to top ---------- */
+
+/* A rocket silhouette in the text colour, floating in the corner with no
+   container; it springs in past the first screen (js/app.js), bobs gently, and
+   lights its engine under the pointer. The button keeps a 44px tap area. */
+.to-top { position: fixed; z-index: 15; right: 18px; bottom: 14px; display: grid; place-items: center; width: 50px; height: 62px; border-radius: 12px; color: var(--ink); opacity: 0; translate: 0 18px; pointer-events: none; transition: opacity .3s, translate .55s var(--spring); }
+.to-top.on { opacity: 1; translate: 0; pointer-events: auto; }
+.to-top.launching { opacity: 0; transition: none; }
+.to-top-ship { display: block; width: 32px; height: 43px; animation: hover-float 3.2s ease-in-out infinite; }
+.to-top svg, .rocket svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.to-top svg { filter: drop-shadow(0 6px 6px rgb(20 24 32 / .14)); transition: translate .45s var(--spring); }
+.to-top:hover svg, .to-top:focus-visible svg { translate: 0 -3px; }
+.to-top .flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.3); transition: opacity .2s, transform .3s var(--spring); }
+.to-top:hover .flame, .to-top:focus-visible .flame { opacity: 1; transform: none; }
+@keyframes hover-float { 50% { transform: translateY(-3px); } }
+/* The launched rocket, the same shape, with its flame flickering. */
+.rocket { position: fixed; z-index: 30; width: 32px; height: 43px; color: var(--ink); pointer-events: none; }
+.rocket .flame { transform-box: fill-box; transform-origin: 50% 0; animation: flame .08s ease-in-out infinite alternate; }
+@keyframes flame { to { transform: scale(.88, 1.3); } }
+/* Launch smoke: each puff fades to nothing at its edge, so overlapping puffs
+   merge into one soft cloud. Light grey on the light page; fainter and softer
+   on the dark one, where it should glow rather than show its shape. */
+.smoke { position: fixed; z-index: 29; border-radius: 50%; background: radial-gradient(circle closest-side, rgb(204 206 212 / .85), rgb(214 216 222 / .5) 45%, rgb(222 224 230 / 0)); pointer-events: none; }
+:root[data-theme=dark] .smoke { background: radial-gradient(circle closest-side, rgb(178 180 188 / .42), rgb(160 162 170 / .22) 45%, rgb(150 152 160 / 0)); }
+:root[data-theme=dark] .to-top svg { filter: drop-shadow(0 6px 8px rgb(0 0 0 / .5)); }
+/* The clash: the theme icon's two halves, and the sparks where the rocket hits. */
+.icon-half { position: fixed; z-index: 31; transform-origin: 50% 100%; pointer-events: none; }
+.spark { position: fixed; z-index: 31; width: 4px; height: 4px; border-radius: 50%; background: #ff9f0a; box-shadow: 0 0 6px #ffd60a; pointer-events: none; }
 
 /* ---------- Buttons ---------- */
 
@@ -289,14 +349,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .dock li { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; }
 .dock-tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 24%; background: var(--tile); color: var(--ink); box-shadow: 0 1px 2px rgb(20 24 32 / .08), 0 6px 14px -6px rgb(20 24 32 / .16); transform-origin: bottom; transition: scale .45s var(--spring), translate .45s var(--spring), background-color .25s, color .25s; }
 .dock-tile svg { width: 32px; height: 32px; fill: currentColor; transition: opacity .25s; }
-/* Logos that only read right in their real colours (Python's two snakes,
-   Hugging Face's face, OpenCV's three rings, ONNX Runtime's pinwheel) swap to their full-colour artwork on a white tile. */
+/* Under the pointer each tile lights up in the tool's colours. Multi-colour
+   logos (Python's two snakes, Hugging Face's face, OpenCV's three rings, ONNX
+   Runtime's pinwheel) fade in as their own artwork on the tile as it is, with no
+   background of their own. ONNX Runtime's official pinwheel is grey, so its
+   blades are coloured here in the site's Apple hues, with a dark-theme version
+   that keeps the original's white outlines. */
 .dock-tile { position: relative; }
 .dock-colour { position: absolute; inset: 0; width: 36px; height: 36px; margin: auto; opacity: 0; transition: opacity .25s; }
+.dock-colour.on-dark, :root[data-theme=dark] .dock-colour.on-light { display: none; }
+:root[data-theme=dark] .dock-colour.on-dark { display: block; }
 .dock-name { font-size: 13px; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--graphite); }
-/* Under the pointer, the other tiles fill with the tool's brand colour (Simple
-   Icons), like the tool's own app icon, with a white logo, or a black one on
-   LangGraph's light blue. */
+/* One-colour logos fill the tile with their brand colour (Simple Icons), like
+   the tool's own app icon: a white logo, or a black one on LangGraph's light
+   blue. */
 .dock [data-tool=pytorch] { --brand: #ee4c2c; }
 .dock [data-tool=nvidia] { --brand: #76b900; }
 .dock [data-tool=langgraph] { --brand: #7fc8ff; }
@@ -306,7 +372,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .dock [data-tool=langgraph] { --brand-ink: #000; }
 @media (hover: hover) {
   .dock li:hover .dock-tile { scale: 1.2; translate: 0 -8px; background: var(--brand, var(--tile)); color: var(--brand-ink, #fff); }
-  .dock li:hover:has(.dock-colour) .dock-tile { background: #fff; }
   .dock li:hover .dock-colour { opacity: 1; }
   .dock li:hover:has(.dock-colour) svg { opacity: 0; }
   .dock li:has(+ li:hover) .dock-tile, .dock li:hover + li .dock-tile { scale: 1.08; translate: 0 -3px; }

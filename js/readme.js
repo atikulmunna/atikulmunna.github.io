@@ -221,6 +221,7 @@
           const a = document.createElement('a');
           a.href = href;
           a.textContent = value;
+          if (/^https?:\/\//i.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
           dd.append(a);
         } else {
           dd.textContent = value;
@@ -323,7 +324,7 @@
     try {
       html = await load();
     } catch {
-      fail(`This README couldn’t be loaded. Read it <a href="${repoUrl}">on GitHub</a> instead.`);
+      fail(`This README couldn’t be loaded. Read it <a href="${repoUrl}" target="_blank" rel="noopener">on GitHub</a> instead.`);
       return;
     }
 

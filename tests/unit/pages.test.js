@@ -25,6 +25,22 @@ describe.each(['index.html', 'project.html', 'publications/chainattest.html', 'p
   });
 });
 
+describe.each(['index.html', 'project.html', 'publications/chainattest.html', 'publications/flightmight.html', 'publications/resqswarm.html'])('Links: %s', (file) => {
+  const links = [...parse(file).querySelectorAll('a[href]')];
+  const otherSite = (a) => /^https?:\/\//.test(a.getAttribute('href')) && !/^https?:\/\/(www\.)?aimunna\.me(\/|$)/.test(a.getAttribute('href'));
+
+  test('links to other sites open in a new tab, without access back to this page', () => {
+    links.filter(otherSite).forEach((a) => {
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toContain('noopener');
+    });
+  });
+
+  test('links within the site, and email links, stay in the same tab', () => {
+    links.filter((a) => !otherSite(a)).forEach((a) => expect(a.hasAttribute('target')).toBe(false));
+  });
+});
+
 describe('README page (project.html)', () => {
   const doc = parse('project.html');
 

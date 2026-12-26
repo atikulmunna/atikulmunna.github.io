@@ -67,6 +67,13 @@ describe('README page', () => {
     expect($('.md img[alt="CI"]')).toBeNull();
   });
 
+  test('opens links to other sites in a new tab: in the text and in the details', () => {
+    [$('.md a[href*="guide.md"]'), $('[data-details] dd a')].forEach((a) => {
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toBe('noopener');
+    });
+  });
+
   test('splits the README into sections, listed in the contents and the notch', () => {
     expect($$('.md > section').map((s) => s.id)).toEqual(['', 'usage', 'requirements']);
     expect($$('[data-toc-list] a').map((a) => a.getAttribute('href'))).toEqual(['#usage', '#requirements']);
