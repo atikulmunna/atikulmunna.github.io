@@ -8,8 +8,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- The notch ---------- */
 
-const notch = $('.notch');
-if (notch) {
+// Sets up the notch from what the page holds now: its links, and the
+// [data-section] blocks it names while closed. The README page fills both in
+// after the README loads, so it marks its notch data-later and calls this itself.
+function setupNotch(notch) {
   const face = $('.notch-face', notch);
   const inner = $('.face-inner', notch);
   const label = $('.face-label', notch);
@@ -44,7 +46,7 @@ if (notch) {
   face.addEventListener('click', () => {
     byHover = false;
     show('list');
-    links[0].focus({ preventScroll: true });
+    (links[0] || $('.notch-close', notch)).focus({ preventScroll: true });
   });
   notch.addEventListener('pointerenter', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -68,8 +70,10 @@ if (notch) {
   $('.notch-close', notch).addEventListener('click', () => close({ refocus: true }));
   links.forEach((a) => a.addEventListener('click', () => close()));
 
-  // While closed, the notch names the section you're reading.
+  // While closed, the notch names the section you're reading, and the links to
+  // that section (in the notch and in a page's contents list) are marked.
   const sections = $$('[data-section]');
+  const marks = $$('.notch-links a, .toc a');
   const seen = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) target.inView = isIntersecting;
     const current = sections.find((s) => s.inView);
@@ -79,7 +83,7 @@ if (notch) {
     label.textContent = name || label.dataset.idle;
     face.setAttribute('aria-label', `${label.textContent}, open the section menu`);
     const here = name ? `#${current.id}` : '#top';
-    links.forEach((a) => a.classList.toggle('here', a.hash === here));
+    marks.forEach((a) => a.classList.toggle('here', a.hash === here));
     if (view === 'closed') measure();
   }, { rootMargin: '-45% 0px -54% 0px' });
   sections.forEach((s) => seen.observe(s));
@@ -88,6 +92,10 @@ if (notch) {
   addEventListener('resize', measure);
   document.fonts.ready.then(measure);
 }
+
+window.setupNotch = setupNotch;
+const notch = $('.notch');
+if (notch && !notch.hasAttribute('data-later')) setupNotch(notch);
 
 /* ---------- Project tabs ---------- */
 

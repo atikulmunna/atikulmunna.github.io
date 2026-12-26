@@ -1,88 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Project overview and README — Atikul Islam Munna">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>README - Atikul Islam Munna</title>
+  <meta name="description" content="A project README from the portfolio of Atikul Islam Munna.">
   <meta name="robots" content="noindex, follow">
   <meta name="author" content="Atikul Islam Munna">
-  <meta name="theme-color" content="#111111">
-  <title>Project — Atikul Islam Munna</title>
+  <meta name="theme-color" content="#fbfbfc">
   <link rel="icon" type="image/png" href="assets/icons/logo.png">
   <link rel="apple-touch-icon" href="assets/icons/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
-
-  <!-- CSS Files -->
-  <link rel="stylesheet" href="css/variables.css?v=20260719b">
-  <link rel="stylesheet" href="css/reset.css?v=20260719b">
-  <link rel="stylesheet" href="css/base.css?v=20260719b">
-  <link rel="stylesheet" href="css/layout.css?v=20260719b">
-  <link rel="stylesheet" href="css/components.css?v=20260719b">
-  <link rel="stylesheet" href="css/glassmorphism.css?v=20260719b">
-  <link rel="stylesheet" href="css/sections.css?v=20260719b">
-  <link rel="stylesheet" href="css/theme-light.css?v=20260719b">
-  <link rel="stylesheet" href="css/project-detail.css?v=20260729">
+  <link rel="preload" href="assets/fonts/gantari.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=dev">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/app.js?v=dev" defer></script>
+  <script src="js/readme.js?v=dev" defer></script>
 </head>
-<body class="project-detail-page">
-  <a href="#main-content" class="skip-to-content">Skip to content</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="project-topbar">
-    <div class="project-topbar__inner">
-      <a href="index.html" class="project-topbar__home" aria-label="Atikul Islam Munna home">
-        <img src="assets/icons/logo.png" alt="Atikul Islam Munna logo" width="40" height="40" decoding="async">
-        <span>Home</span>
-      </a>
-      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
-        <span class="theme-toggle__icon" aria-hidden="true">
-          <svg class="theme-toggle__glyph theme-toggle__glyph--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.4"></circle>
-            <path d="M12 2.6v2.3M12 19.1v2.3M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.3M19.1 12h2.3M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"></path>
-          </svg>
-          <svg class="theme-toggle__glyph theme-toggle__glyph--moon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-            <path d="M20.7 14.4A8.2 8.2 0 0 1 9.6 3.3 8.2 8.2 0 1 0 20.7 14.4z"></path>
-          </svg>
-        </span>
-      </button>
+  <header class="bar">
+    <a href="index.html">Atikul Islam Munna</a>
+    <div class="bar-links">
+      <a class="hide" href="https://www.linkedin.com/in/aimunna">LinkedIn</a>
+      <a href="https://github.com/atikulmunna">GitHub</a>
     </div>
   </header>
 
-  <main class="project-detail" id="main-content">
-    <div class="project-detail__container">
-      <a class="project-detail__back" href="index.html#projects">
-        <span aria-hidden="true">&larr;</span> Back to projects
-      </a>
+  <!-- The notch lists the README's sections once js/readme.js has loaded it. -->
+  <nav class="notch notch-readme" aria-label="README sections" data-view="closed" data-later>
+    <button class="notch-face" type="button" aria-expanded="false" aria-controls="notch-panel" aria-label="README, open the section menu">
+      <span class="face-inner">
+        <svg class="face-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h10M3 8h10M3 11h10"/></svg>
+        <span class="face-label" data-idle="README">README</span>
+      </span>
+    </button>
+    <div class="notch-panel" id="notch-panel">
+      <div class="notch-links" data-notch-links></div>
+      <div class="notch-foot">
+        <button class="notch-close" type="button">Close</button>
+        <a class="notch-cta" data-github href="https://github.com/atikulmunna">View on GitHub</a>
+      </div>
+    </div>
+  </nav>
 
-      <div class="project-detail__head">
-        <h1 class="project-detail__title" data-project-title>Project</h1>
-        <div class="project-detail__actions">
-          <a class="btn btn--primary btn--glass project-detail__github" data-github-link href="https://github.com/atikulmunna" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-            View Code on GitHub
-          </a>
+  <main class="page" id="main">
+    <a class="back" href="index.html#projects"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>All projects</a>
+
+    <div class="readme-head">
+      <div>
+        <h1 data-title>README</h1>
+        <p class="tagline" data-tagline hidden></p>
+      </div>
+      <div>
+        <div class="actions">
+          <a class="button" data-github href="https://github.com/atikulmunna">View on GitHub</a>
         </div>
+        <dl class="rows" data-details hidden></dl>
       </div>
+    </div>
 
-      <div class="project-detail__layout">
-        <aside class="project-nav" data-project-nav aria-label="On this page" hidden>
-          <div class="project-nav__sticky">
-            <button type="button" class="project-nav__toggle" data-project-nav-toggle aria-expanded="false">
-              <span class="project-nav__toggle-label">On this page</span>
-              <span class="project-nav__toggle-icon" aria-hidden="true"></span>
-            </button>
-            <nav class="project-nav__list" data-project-nav-list></nav>
-          </div>
-        </aside>
+    <figure class="readme-figure" data-figure hidden></figure>
 
-        <article class="readme markdown-body" data-readme-mount>
-          <p class="readme__empty">Loading README&hellip;</p>
-        </article>
-      </div>
+    <div class="readme-body" data-readme-body>
+      <nav class="toc" aria-label="On this page" data-toc hidden>
+        <p class="toc-title">On this page</p>
+        <ul data-toc-list></ul>
+        <p class="synced">README synced from GitHub daily</p>
+      </nav>
+      <article class="md" data-readme>
+        <p class="readme-empty">Loading the README…</p>
+      </article>
     </div>
   </main>
 
-  <script src="js/theme-toggle.js?v=20260719b"></script>
-  <script src="js/project-detail.js?v=20260719b"></script>
+  <footer class="foot">
+    <a href="index.html#projects">All projects</a>
+    <a data-github href="https://github.com/atikulmunna">Project on GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>

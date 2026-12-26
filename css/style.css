@@ -8,7 +8,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #fbfbfc;
   --mist: #eff0f3;
   --mist-deep: #e4e6ea;
@@ -24,19 +24,20 @@
   --edge: max(24px, calc((100% - 1120px) / 2));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0c0c0d;
-    --mist: #1b1c1f;
-    --mist-deep: #26282c;
-    --hair: #26282c;
-    --ink: #f4f4f6;
-    --graphite: #a3a7ae;
-    --line: #4a4d52;
-    --button: #f4f4f6;
-    --button-ink: #000;
-    --button-hover: #d9dbe0;
-  }
+/* The site is light. These dark colours are kept for a future theme switch:
+   set data-theme="dark" on <html> to use them. */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #0c0c0d;
+  --mist: #1b1c1f;
+  --mist-deep: #26282c;
+  --hair: #26282c;
+  --ink: #f4f4f6;
+  --graphite: #a3a7ae;
+  --line: #4a4d52;
+  --button: #f4f4f6;
+  --button-ink: #000;
+  --button-hover: #d9dbe0;
 }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -130,9 +131,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .notch-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 4px 2px; border-top: 1px solid #2b2d31; }
 .notch-close { padding: 5px 14px; border-radius: 99px; background: #2b2d31; font-size: 15px; font-weight: 500; line-height: 1.4; }
 .notch-close:hover { background: #3a3d42; }
-.notch-mail { padding: 5px 16px; border-radius: 99px; background: #fff; color: #000; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; }
-.notch-mail:hover { background: #d9dbe0; }
-.notch-close:focus-visible, .notch-mail:focus-visible { border-radius: 99px; }
+.notch-cta { padding: 5px 16px; border-radius: 99px; background: #fff; color: #000; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+.notch-cta:hover { background: #d9dbe0; }
+.notch-close:focus-visible, .notch-cta:focus-visible { border-radius: 99px; }
+.notch-readme .face-icon { display: block; }
 
 /* ---------- Buttons ---------- */
 
@@ -225,8 +227,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .media img { width: 100%; }
 .shot { border-radius: 12px; filter: drop-shadow(0 0 .5px rgb(20 24 32 / .45)) drop-shadow(0 24px 36px rgb(20 24 32 / .16)); }
 .media-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: center; }
+/* Both localVision images share the shelf photo's proportions, so the GIF is
+   trimmed to the same height. */
+.media-pair img { aspect-ratio: 900 / 951; object-fit: cover; }
 .media-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center; }
-.media-crop img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.media-crop img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 
 .more { margin-top: clamp(96px, 11vw, 160px); }
 .more h3 { font-size: clamp(32px, 3.6vw, 46px); font-weight: 300; line-height: 1.05; letter-spacing: -.035em; }
@@ -281,6 +286,64 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 .profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: clamp(96px, 12vw, 160px) var(--edge) 40px; font-size: 16px; color: var(--graphite); }
 
+/* ---------- README pages (project.html) ---------- */
+
+.page { padding: clamp(48px, 6vw, 88px) var(--edge) 0; }
+.back { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; color: var(--graphite); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.readme-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; margin-top: 28px; }
+.readme-head h1 { font-size: clamp(46px, 7vw, 92px); font-weight: 300; line-height: .98; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.tagline { max-width: 26em; margin-top: 18px; font-size: clamp(19px, 1.8vw, 23px); color: var(--graphite); text-wrap: pretty; }
+.readme-head .rows { margin-top: 28px; font-size: 16px; }
+.readme-head .rows > div { grid-template-columns: 8em minmax(0, 1fr); padding: 10px 0; }
+.readme-figure { margin-top: clamp(48px, 6vw, 80px); }
+.readme-figure img, .readme-figure video { display: block; width: auto; max-width: 100%; max-height: min(70vh, 640px); margin: 0 auto; border-radius: 12px; filter: drop-shadow(0 0 .5px rgb(20 24 32 / .45)) drop-shadow(0 24px 36px rgb(20 24 32 / .16)); }
+.readme-figure figcaption { margin-top: 16px; font-size: 16px; color: var(--graphite); text-align: center; }
+.readme-body { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: clamp(64px, 8vw, 112px); }
+.readme-body.has-toc { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px 64px; align-items: start; }
+.toc { position: sticky; top: 56px; font-size: 16px; }
+.toc-title { margin-bottom: 10px; color: var(--graphite); }
+.toc ul { display: flex; flex-direction: column; gap: 6px; }
+.toc a { color: var(--graphite); text-decoration: none; }
+.toc a:hover, .toc a.here { color: var(--ink); }
+.synced { margin-top: 28px; font-size: 14px; color: var(--graphite); }
+.readme-empty { color: var(--graphite); }
+
+/* The README itself, as GitHub renders it. */
+.md { min-width: 0; max-width: 700px; font-size: 18px; line-height: 1.6; overflow-wrap: break-word; }
+.md section { scroll-margin-top: 48px; }
+.md > :first-child, .md section:first-child > :first-child { margin-top: 0; }
+.md h1, .md h2 { margin: 64px 0 16px; font-size: 34px; font-weight: 300; line-height: 1.1; letter-spacing: -.03em; }
+.md h3 { margin: 36px 0 8px; font-size: 21px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+.md h4, .md h5, .md h6 { margin: 28px 0 6px; font-size: 18px; font-weight: 600; }
+.md p, .md ul, .md ol, .md pre, .md blockquote, .md details, .md .table-wrap, .md .mermaid-wrap { margin: 0 0 16px; }
+.md ul { padding-left: 1.2em; list-style: disc; }
+.md ol { padding-left: 1.4em; }
+.md li + li { margin-top: 6px; }
+.md li > ul, .md li > ol { margin: 6px 0 0; }
+.md li::marker { color: var(--graphite); }
+.md strong { font-weight: 600; }
+.md a { overflow-wrap: anywhere; }
+.md img { display: inline-block; border-radius: 8px; vertical-align: middle; }
+.md video { display: block; width: 100%; border-radius: 12px; }
+.md code { padding: .12em .4em; border-radius: 6px; background: var(--mist); font: .84em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.md pre { overflow-x: auto; padding: 16px 18px; border-radius: 14px; background: var(--mist); font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.md pre code { padding: 0; background: none; font-size: inherit; }
+.md blockquote { padding-left: 16px; border-left: 2px solid var(--hair); color: var(--graphite); }
+.md hr { margin: 40px 0; border: 0; border-top: 1px solid var(--hair); }
+.md .table-wrap { overflow-x: auto; }
+.md table { border-collapse: collapse; font-size: 16px; }
+.md th, .md td { padding: 10px 20px 10px 0; border-top: 1px solid var(--hair); text-align: left; vertical-align: top; }
+.md th { font-weight: 400; color: var(--graphite); }
+.md details { padding: 12px 16px; border-radius: 14px; background: var(--mist); }
+.md summary { font-weight: 500; cursor: pointer; }
+.md kbd { padding: .1em .4em; border: 1px solid var(--hair); border-radius: 6px; font: .84em ui-monospace, SFMono-Regular, Menlo, monospace; }
+.md .mermaid-wrap { overflow-x: auto; padding: 22px; border-radius: 20px; background: var(--mist); }
+/* Centred when it fits; a wider diagram starts at the left and scrolls. */
+.md .mermaid { text-align: center; }
+.md .mermaid svg { display: inline-block; }
+.md .mermaid:not([data-processed]) { display: block; white-space: pre; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1180px) {
@@ -294,6 +357,8 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
   .split > .title { position: static; }
   .feat.flip .media { order: 0; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readme-head, .readme-body.has-toc { grid-template-columns: minmax(0, 1fr); }
+  .toc { display: none; }
 }
 @media (max-width: 560px) {
   .bar { font-size: 14px; }
@@ -302,7 +367,7 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
   .face-label, .face-dot, .notch[data-section] .face-dot { display: none; }
   .face-icon { display: block; }
   .cards { grid-template-columns: minmax(0, 1fr); }
-  .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rows > div, .readme-head .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .ascii { width: 270px; height: 270px; font-size: 9px; line-height: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
