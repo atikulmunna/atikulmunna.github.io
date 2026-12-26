@@ -1,12 +1,10 @@
 /**
- * js/app.js on the home page: the project tabs, the notch, and the ASCII
- * sphere under reduced motion.
+ * js/app.js on the home page: the theme switch, the project tabs and the notch.
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FRAMES = ['frame one', 'frame two', 'frame three'];
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const key = (el, name) => el.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true }));
@@ -14,12 +12,10 @@ const key = (el, name) => el.dispatchEvent(new KeyboardEvent('keydown', { key: n
 beforeAll(() => {
   const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   document.documentElement.innerHTML = page.replace(/^[\s\S]*?<html[^>]*>|<\/html>[\s\S]*$/g, '');
-  // Reduced motion is on, so the sphere should hold its first frame.
   window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
   window.IntersectionObserver = class { observe() {} disconnect() {} };
   window.requestAnimationFrame = () => 0;
   window.cancelAnimationFrame = () => {};
-  window.HERO_CUBE_FRAMES = FRAMES;
   Object.defineProperty(document, 'fonts', { value: { ready: Promise.resolve() }, configurable: true });
   require('../../js/app.js');
 });
@@ -85,8 +81,3 @@ describe('The theme switch', () => {
   });
 });
 
-describe('The ASCII sphere', () => {
-  test('holds the first frame when reduced motion is on', () => {
-    expect($('.ascii').textContent).toBe(FRAMES[0]);
-  });
-});

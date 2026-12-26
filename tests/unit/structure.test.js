@@ -40,7 +40,7 @@ describe('Home page structure', () => {
   test('loads only the new stylesheet and scripts, each with a ?v= stamp for the release step', () => {
     const assets = [...doc.querySelectorAll('link[rel=stylesheet], script[src]')]
       .map((el) => el.getAttribute('href') || el.getAttribute('src'));
-    expect(assets.map((a) => a.split('?')[0])).toEqual(['css/style.css', 'js/hero-cube-frames.js', 'js/app.js']);
+    expect(assets.map((a) => a.split('?')[0])).toEqual(['css/style.css', 'js/app.js']);
     assets.forEach((a) => expect(a).toMatch(/\?v=[^"]+$/));
   });
 
@@ -55,6 +55,26 @@ describe('Home page structure', () => {
       expect(Number(img.getAttribute('height'))).toBeGreaterThan(0);
       expect(fs.existsSync(path.join(ROOT, img.getAttribute('src')))).toBe(true);
     }
+  });
+});
+
+describe('Tools', () => {
+  const dock = [...doc.querySelectorAll('.dock li')];
+
+  test('every Dock logo points at a symbol in the logo sprite, and has a name', () => {
+    const sprite = read('assets/icons/tools.svg');
+    expect(dock.length).toBeGreaterThan(0);
+    dock.forEach((li) => {
+      const [file, id] = li.querySelector('use').getAttribute('href').split('#');
+      expect(file).toBe('assets/icons/tools.svg');
+      expect(sprite).toContain(`<symbol id="${id}"`);
+      expect(li.querySelector('.dock-name').textContent.trim()).not.toBe('');
+    });
+  });
+
+  test('every tool in the Dock is also in the full list', () => {
+    const listed = [...doc.querySelectorAll('.chips li')].map((li) => li.textContent);
+    dock.forEach((li) => expect(listed).toContain(li.querySelector('.dock-name').textContent));
   });
 });
 

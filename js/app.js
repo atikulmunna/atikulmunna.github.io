@@ -1,10 +1,8 @@
-// The page works without this file: the sections read top to bottom, every
-// project is listed, and the ASCII sphere holds its first frame. This adds the
-// notch, the project tabs and the sphere's animation.
+// The page works without this file: the sections read top to bottom and every
+// project is listed. This adds the theme switch, the notch and the project tabs.
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- Theme ---------- */
 
@@ -145,30 +143,3 @@ if (tabs.length) {
   pick(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
 }
 
-/* ---------- The ASCII sphere ---------- */
-
-// The original site's 157 frames (js/hero-cube-frames.js), at 24 fps while the
-// sphere is on screen. Reduced motion holds the first frame.
-const art = $('.ascii');
-const frames = window.HERO_CUBE_FRAMES;
-if (art && Array.isArray(frames) && frames.length) {
-  let i = 0;
-  let last = 0;
-  let raf = 0;
-  let visible = true;
-  const tick = (now) => {
-    raf = requestAnimationFrame(tick);
-    if (!visible || document.hidden || now - last < 1000 / 24) return;
-    last = now;
-    i = (i + 1) % frames.length;
-    art.textContent = frames[i];
-  };
-  const sync = () => {
-    cancelAnimationFrame(raf);
-    if (calm.matches) { i = 0; art.textContent = frames[0]; }
-    else raf = requestAnimationFrame(tick);
-  };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(art);
-  calm.addEventListener('change', sync);
-  sync();
-}
