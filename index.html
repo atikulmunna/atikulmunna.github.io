@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Atikul Islam Munna - AI-driven Software Engineer specializing in machine learning, deep learning and intelligent system design">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atikul Islam Munna - AI Engineer Portfolio</title>
+  <meta name="description" content="Atikul Islam Munna, AI/ML Engineer building production computer vision pipelines and LLM systems, with open-source work and research in applied and edge AI.">
   <meta name="robots" content="index,follow">
   <meta name="author" content="Atikul Islam Munna">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://aimunna.me/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atikul Islam Munna - AI Engineer Portfolio">
@@ -19,147 +21,13 @@
   <meta name="twitter:title" content="Atikul Islam Munna - AI Engineer Portfolio">
   <meta name="twitter:description" content="AI Engineer portfolio featuring projects in computer vision, LLM systems, AI agents and applied ML engineering.">
   <meta name="twitter:image" content="https://aimunna.me/assets/icons/logo.png">
-  <title>Atikul Islam Munna - AI Engineer Portfolio</title>
   <link rel="icon" type="image/png" href="assets/icons/logo.png">
   <link rel="apple-touch-icon" href="assets/icons/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
-
-  <!-- CSS Files -->
-  <link rel="stylesheet" href="css/variables.css?v=5a80376">
-  <link rel="stylesheet" href="css/reset.css?v=5a80376">
-  <link rel="stylesheet" href="css/base.css?v=5a80376">
-  <link rel="stylesheet" href="css/layout.css?v=5a80376">
-  <link rel="stylesheet" href="css/components.css?v=5a80376">
-  <link rel="stylesheet" href="css/glassmorphism.css?v=5a80376">
-  <link rel="stylesheet" href="css/sections.css?v=5a80376">
-  <link rel="stylesheet" href="css/theme-light.css?v=5a80376">
-
-  <!-- Instant scroll restoration for Back navigation. Inlined in <head> so it
-       runs before first paint and is never served from a stale cache. Keeps the
-       page hidden (only when actually restoring) until it is positioned, so the
-       hero never flashes and nothing smooth-scrolls. -->
-  <style>
-    html.js-scroll-restoring { scroll-behavior: auto !important; background-color: #111111; }
-    html.js-scroll-restoring.js-scroll-restoring--light { background-color: #f5f5f5; }
-    html.js-scroll-restoring body { visibility: hidden !important; }
-  </style>
-  <script>
-  (function () {
-    if (!('sessionStorage' in window)) return;
-    var KEY = 'portfolio:scrollY';
-    var root = document.documentElement;
-
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-
-    function save() {
-      try { sessionStorage.setItem(KEY, String(window.scrollY || window.pageYOffset || 0)); } catch (e) {}
-    }
-    window.addEventListener('pagehide', save);
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'hidden') save();
-    });
-
-    function navType() {
-      try {
-        var entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        if (entry && entry.type) return entry.type;
-        if (performance.navigation) {
-          if (performance.navigation.type === 2) return 'back_forward';
-          if (performance.navigation.type === 1) return 'reload';
-        }
-      } catch (e) {}
-      return 'navigate';
-    }
-
-    var savedY = parseInt(sessionStorage.getItem(KEY) || '', 10);
-    if (!(savedY > 0)) savedY = 0;
-    var type = navType();
-    var hasHash = !!(location.hash && location.hash.length > 1);
-
-    // Restore on real back/forward and reloads, and also when arriving at an
-    // in-page anchor: the detail page's "Back to projects" link points to
-    // index.html#projects, which is a fresh navigation the browser would
-    // otherwise smooth-scroll down to from the hero.
-    if (!(type === 'back_forward' || type === 'reload' || hasHash)) return;
-    if (savedY <= 0 && !hasHash) return;
-
-    function computeTarget() {
-      if (savedY > 0) return savedY;
-      if (hasHash) {
-        var el = document.getElementById(location.hash.slice(1));
-        if (el) {
-          return Math.max(0, Math.round(
-            el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0)
-          ));
-        }
-      }
-      return 0;
-    }
-
-    // Hide + disable smooth immediately, before the body paints. Paint the
-    // root the theme's page colour so the hidden window doesn't flash white
-    // (the visible page is dark from its sections, but the body element's own
-    // background is light).
-    var restoreLight = false;
-    try { restoreLight = localStorage.getItem('portfolio-theme') === 'light'; } catch (e) {}
-    root.classList.add('js-scroll-restoring');
-    if (restoreLight) root.classList.add('js-scroll-restoring--light');
-
-    var revealed = false;
-    function reveal() {
-      if (revealed) return;
-      revealed = true;
-      root.classList.remove('js-scroll-restoring');
-      root.classList.remove('js-scroll-restoring--light');
-    }
-
-    var cancelled = false;
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (evt) {
-      window.addEventListener(evt, function () { cancelled = true; reveal(); }, { passive: true, once: true });
-    });
-
-    // Re-apply across frames: the document may still be growing (or the project
-    // tabs may still be rebuilding and shrinking it), so a single scrollTo can
-    // land short. Reveal as soon as we actually reach the saved position.
-    function pin(durationMs) {
-      var start = performance.now();
-      (function loop() {
-        if (cancelled) return;
-        var target = computeTarget();
-        if (target <= 0) { reveal(); return; }
-        window.scrollTo(0, target);
-        if (Math.abs((window.scrollY || window.pageYOffset || 0) - target) <= 1) {
-          reveal();
-          return;
-        }
-        if (performance.now() - start < durationMs) {
-          requestAnimationFrame(loop);
-        } else {
-          reveal();
-        }
-      })();
-    }
-
-    function begin() {
-      // rAF so we run after the other DOMContentLoaded handlers (the project
-      // tabs rebuild the grid) and land on the settled height.
-      requestAnimationFrame(function () { pin(1500); });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', begin);
-    } else {
-      begin();
-    }
-
-    window.addEventListener('load', function () { pin(800); });
-    // Absolute safety: never leave the page hidden.
-    setTimeout(reveal, 2500);
-  })();
-  </script>
-
+  <link rel="preload" href="assets/fonts/gantari.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=dev">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/hero-cube-frames.js?v=dev" defer></script>
+  <script src="js/app.js?v=dev" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -167,8 +35,8 @@
     "name": "Atikul Islam Munna",
     "url": "https://aimunna.me/",
     "image": "https://aimunna.me/assets/icons/logo.png",
-    "jobTitle": "AI Engineer",
-    "description": "AI-driven Software Engineer specializing in machine learning, deep learning and intelligent system design.",
+    "jobTitle": "AI/ML Engineer",
+    "description": "AI/ML Engineer building production computer vision pipelines and LLM systems.",
     "sameAs": [
       "https://github.com/atikulmunna",
       "https://www.linkedin.com/in/aimunna",
@@ -179,90 +47,55 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-to-content">Skip to main content</a>
-  <aside class="perf-lite-notice" data-perf-lite-notice role="status" aria-live="polite" hidden>
-    <span class="perf-lite-notice__mark" aria-hidden="true">!</span>
-    <p class="perf-lite-notice__text">Optimized view enabled for smoother performance on this device.</p>
-    <button type="button" class="perf-lite-notice__dismiss" data-perf-lite-notice-dismiss aria-label="Dismiss optimized version notice">×</button>
-  </aside>
-  <!-- Navigation -->
-  <nav class="nav" id="main-nav" aria-label="Primary navigation">
-    <div class="nav__container">
-      <a href="#" class="nav__logo" aria-label="Atikul Islam Munna home">
-        <img class="nav__logo-icon" src="assets/icons/logo.png" alt="Atikul Islam Munna logo" loading="lazy" decoding="async" width="44" height="44">
-        <span class="nav__logo-orbit" aria-hidden="true">
-          <span class="nav__logo-orbit-star">✦</span>
-        </span>
-      </a>
-      <button type="button" class="theme-toggle theme-toggle--mobile" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
-        <span class="theme-toggle__icon" aria-hidden="true">
-          <svg class="theme-toggle__glyph theme-toggle__glyph--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.4"></circle>
-            <path d="M12 2.6v2.3M12 19.1v2.3M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.3M19.1 12h2.3M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"></path>
-          </svg>
-          <svg class="theme-toggle__glyph theme-toggle__glyph--moon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-            <path d="M20.7 14.4A8.2 8.2 0 0 1 9.6 3.3 8.2 8.2 0 1 0 20.7 14.4z"></path>
-          </svg>
-        </span>
-      </button>
-      <button type="button" class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav__toggle-icon"></span>
-      </button>
-      <ul class="nav__menu" id="nav-menu">
-        <li class="nav__item"><a href="#hero" class="nav__link">Home</a></li>
-        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-        <li class="nav__item"><a href="#experience" class="nav__link">Experience</a></li>
-        <li class="nav__item"><a href="#skills" class="nav__link">Tools</a></li>
-        <li class="nav__item"><a href="#projects" class="nav__link">Projects</a></li>
-        <li class="nav__item"><a href="#opensource" class="nav__link">FOSS</a></li>
-        <li class="nav__item"><a href="#research" class="nav__link">Research</a></li>
-        <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-        <li class="nav__item nav__item--theme">
-          <button type="button" class="theme-toggle theme-toggle--desktop" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
-            <span class="theme-toggle__icon" aria-hidden="true">
-          <svg class="theme-toggle__glyph theme-toggle__glyph--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4.4"></circle>
-            <path d="M12 2.6v2.3M12 19.1v2.3M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.3M19.1 12h2.3M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"></path>
-          </svg>
-          <svg class="theme-toggle__glyph theme-toggle__glyph--moon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-            <path d="M20.7 14.4A8.2 8.2 0 0 1 9.6 3.3 8.2 8.2 0 1 0 20.7 14.4z"></path>
-          </svg>
-        </span>
-          </button>
-        </li>
-      </ul>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a href="#top">Atikul Islam Munna</a>
+    <div class="bar-links">
+      <a class="hide" href="https://www.linkedin.com/in/aimunna">LinkedIn</a>
+      <a href="https://github.com/atikulmunna">GitHub</a>
     </div>
-    <span class="nav__progress" aria-hidden="true"></span>
+  </header>
+
+  <!-- The notch. It needs js/app.js, so it stays hidden without it. -->
+  <nav class="notch" aria-label="Sections" data-view="closed">
+    <button class="notch-face" type="button" aria-expanded="false" aria-controls="notch-panel" aria-label="Open to roles, open the section menu">
+      <span class="face-inner">
+        <span class="face-dot" aria-hidden="true"></span>
+        <svg class="face-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h10M3 8h10M3 11h10"/></svg>
+        <span class="face-label" data-idle="Open to roles">Open to roles</span>
+      </span>
+    </button>
+    <div class="notch-panel" id="notch-panel">
+      <div class="notch-links">
+        <a href="#top">Home</a>
+        <a href="#experience">Experience</a>
+        <a href="#tools">Tools</a>
+        <a href="#projects">Projects</a>
+        <a href="#opensource">Open source</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="notch-foot">
+        <button class="notch-close" type="button">Close</button>
+        <a class="notch-mail" href="mailto:atikulxmunna@gmail.com">Email me</a>
+      </div>
+    </div>
   </nav>
 
-  <!-- Main Content -->
-  <main id="main-content">
-    <!-- Hero Section -->
-    <!-- Hero Section -->
-    <section class="hero section hero--split" id="hero">
-      <canvas class="hero__contrib-grid" aria-hidden="true"></canvas>
-      <div class="hero__container">
-        <div class="hero__content">
-          <h1 class="hero__title">
-            <span class="hero__greeting">Hi, I'm</span>
-            <span class="hero__name">Atikul Islam Munna</span>
-          </h1>
-          <div class="hero__subtitle-stage">
-            <span class="hero__spark" aria-hidden="true">✦</span>
-            <p class="hero__subtitle">AI/ML Engineer</p>
-            <p class="hero__description" data-hero-typing>Computer Vision ✦ LLM Systems ✦ Edge AI</p>
-          </div>
-          <div class="hero__cta">
-            <a href="#contact" class="btn btn--primary btn--glass btn--large">Get In Touch</a>
-            <a href="#projects" class="btn btn--secondary btn--glass btn--large">View Work</a>
-            <a href="https://github.com/atikulmunna" class="btn btn--glass hero__cta-github" target="_blank" rel="noopener" aria-label="View GitHub profile">
-              <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-            </a>
-          </div>
-        </div>
-        <div class="hero__visual">
-          <div class="hero__portrait" aria-hidden="true"><pre class="hero__portrait-art" data-hero-portrait>
-
+  <main id="main">
+    <section class="hero" id="top" data-section="">
+      <h1>I build computer vision and LLM systems</h1>
+      <div class="hero-intro">
+        <p>I’m an AI/ML Engineer at The Data Island working on production AI pipeline operations, model training, fine-tuning and deployment, and evolving systems toward more scalable, service-oriented architectures.</p>
+        <p>Outside of that, I build agent harnesses, with a focus on sandboxed execution, cost limits and evaluation. I also actively contribute to open-source projects and conduct academic research in applied and edge AI.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="mailto:atikulxmunna@gmail.com">Email me</a>
+        <a class="button quiet" href="https://github.com/atikulmunna">GitHub</a>
+        <a class="button quiet" href="https://www.linkedin.com/in/aimunna">LinkedIn</a>
+      </div>
+      <pre class="ascii" aria-hidden="true">
 
          .
         ,**,..
@@ -291,1489 +124,545 @@
         ,/*,..
          ..
 
-</pre></div>
-          <ul class="hero__ghstats">
-            <li class="hero__ghstat">
-              <svg class="hero__ghstat-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
-              <span class="hero__ghstat-num" data-github-stat="repos">65</span>
-              <span class="sr-only">public repositories</span>
-            </li>
-            <li class="hero__ghstat">
-              <svg class="hero__ghstat-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"></path></svg>
-              <span class="hero__ghstat-num" data-github-stat="contributions">3.8k</span>
-              <span class="sr-only">contributions in the last year</span>
-            </li>
-            <li class="hero__ghstat">
-              <svg class="hero__ghstat-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"></path></svg>
-              <span class="hero__ghstat-num" data-github-stat="prs">251</span>
-              <span class="sr-only">pull requests</span>
-            </li>
-            <li class="hero__ghstat">
-              <svg class="hero__ghstat-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"></path></svg>
-              <span class="hero__ghstat-num" data-github-stat="stars">166</span>
-              <span class="sr-only">stars earned</span>
-            </li>
+</pre>
+      <ul class="stats">
+        <li title="Public repositories"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V3.5A1.5 1.5 0 0 1 4.5 2H13v9.5H4.5A1.5 1.5 0 0 0 3 13a1.5 1.5 0 0 0 1.5 1.5H13"/></svg><span data-github-stat="repos">65</span><span class="sr"> public repositories on GitHub</span></li>
+        <li title="Contributions in the last year"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.6"/><path d="M1.5 8h3.9M10.6 8h3.9"/></svg><span data-github-stat="contributions">3.8k</span><span class="sr"> contributions</span></li>
+        <li title="Pull requests"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="3.5" r="1.6"/><circle cx="4" cy="12.5" r="1.6"/><circle cx="12" cy="12.5" r="1.6"/><path d="M4 5.1v5.8M12 10.9V6.5a2 2 0 0 0-2-2H7.5M9 3 7.5 4.5 9 6"/></svg><span data-github-stat="prs">258</span><span class="sr"> pull requests</span></li>
+        <li title="Stars"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 1.9 1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.35 4.29 13.3 5 9.17 2 6.25l4.15-.6Z"/></svg><span data-github-stat="stars">168</span><span class="sr"> stars</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="experience" data-section="Experience">
+      <div class="split">
+        <h2 class="title">Experience</h2>
+        <div>
+          <article class="role">
+            <div class="role-head">
+              <h3>AI Engineer</h3>
+              <p class="role-when">April 2026 to present</p>
+            </div>
+            <p class="role-where">The Data Island, Dhaka</p>
+            <ul class="bullets">
+              <li>Maintain and operate the U-Lens production Retail Intelligence system, which processes 1.5M+ field images a month across 600+ SKUs, ensuring continuous shelf compliance and reporting for Unilever retail analytics.</li>
+              <li>Train, fine-tune and deploy AI models to improve detection accuracy and support new SKUs or product categories as they’re introduced.</li>
+              <li>Manage inference and data pipelines for product detection, SKU clustering and classification.</li>
+              <li>Resolve AI-related production issues and tickets in collaboration with the customer support team.</li>
+              <li>Build proof-of-concept demos for upcoming projects to validate feasibility.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-head">
+              <h3>Graduate Research Assistant</h3>
+              <p class="role-when">January 2026 to present</p>
+            </div>
+            <p class="role-where">Systems on Embodied AI Lab (SEAL), North South University</p>
+            <ul class="bullets">
+              <li>Building the lab’s flagship semi-humanoid research platform from the open-source Axon design.</li>
+              <li>Supervising Senior Design groups working on robotics and IoT.</li>
+              <li>Working on edge AI problems and AI/ML systems.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-head">
+              <h3>AI Engineer Intern, Computer Vision Team</h3>
+              <p class="role-when">October 2025 to March 2026</p>
+            </div>
+            <p class="role-where">The Data Island, Dhaka</p>
+            <ul class="bullets">
+              <li>Built a pose-estimation research prototype that measures garment-line workers’ hand-motion cadence from overhead video.</li>
+              <li>Built a data population tool for the production database.</li>
+              <li>Supervised a 4-person team annotating 450 SKUs at high volume.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools" data-section="Tools">
+      <div class="split">
+        <h2 class="title">Tools</h2>
+        <dl class="rows">
+          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Bash, C</dd></div>
+          <div><dt>ML and deep learning</dt><dd>PyTorch, TensorFlow, OpenCV, ONNX Runtime, TensorRT, CUDA</dd></div>
+          <div><dt>LLM and NLP</dt><dd>Hugging Face (Transformers, Accelerate), sentence-transformers, spaCy, LangChain, LangGraph</dd></div>
+          <div><dt>Databases</dt><dd>Qdrant, PostgreSQL, Elasticsearch, Neo4j, Redis, MongoDB, SQL</dd></div>
+          <div><dt>Cloud and DevOps</dt><dd>Docker, AWS (Lambda, S3, SQS), GitHub Actions, Cloudflare R2, OpenTelemetry, Prometheus, Vercel, Railway, Render, Supabase, Upstash</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, Vite, Streamlit, Gradio, Grafana</dd></div>
+          <div><dt>Mobile</dt><dd>Flutter, Kotlin, Dart</dd></div>
+          <div><dt>Testing and quality</dt><dd>Pytest, Jest, Vitest, MyPy, Ruff, ESLint</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="projects" data-section="Projects">
+      <div class="head">
+        <h2 class="title title-xl">Projects</h2>
+        <p class="lede">Four I’d show first, then twenty-eight more by area. Every project has its README here.</p>
+      </div>
+
+      <article class="feat">
+        <div class="media media-pair">
+          <img class="shot" src="assets/images/localvision.gif" alt="localVision on a phone, choosing a shelf slab and counting products live" width="296" height="337" loading="lazy" decoding="async">
+          <img class="shot" src="assets/images/localvision-shelf.jpg" alt="localVision’s detections on a Horlicks shelf: a box and label on every jar, each at 100% confidence" width="900" height="951" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3>localVision</h3>
+          <p class="feat-kicker">Real-time offline retail shelf analysis</p>
+          <p class="feat-desc">Built an Android app that identifies and counts retail shelf products and point-of-sale materials (POSM) in real time, entirely on-device, running quantized YOLO26 models through LiteRT. It works fully offline.</p>
+          <p class="feat-stack">Kotlin, CameraX, LiteRT, Python, NumPy, OpenCV, YOLO26</p>
+          <div class="actions">
+            <a class="button" href="project.html?repo=localvision">Read the README</a>
+            <a class="button quiet" href="https://github.com/atikulmunna/localvision">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feat flip">
+        <div class="media">
+          <img class="shot" src="assets/images/cvsight.png" alt="CVSight’s project list, with image counts and review progress for each shelf dataset" width="2533" height="1323" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3>CVSight</h3>
+          <p class="feat-kicker">Model-assisted retail shelf annotation platform</p>
+          <p class="feat-desc">Built a self-hosted annotation platform for dense retail shelves that pre-labels products with a detector, suggests SKUs by embedding search and exports signed-off dataset versions with leak-free train/test splits.</p>
+          <p class="feat-stack">Python, FastAPI, PostgreSQL (pgvector), React, TypeScript, PyTorch, RF-DETR, CLIP, Docker</p>
+          <div class="actions">
+            <a class="button" href="project.html?repo=CVSight">Read the README</a>
+            <a class="button quiet" href="https://github.com/atikulmunna/CVSight">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="media media-crop">
+          <img class="shot" src="assets/images/sagrag-ui.png" alt="SAG-RAG answering a question about Stoicism, with cited passages beside the answer" width="1440" height="1360" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3>SAG-RAG</h3>
+          <p class="feat-kicker">Speculative agentic graph RAG platform</p>
+          <p class="feat-desc">Built a RAG system combining speculative query planning, hybrid retrieval, reranking and evidence-grounded synthesis, with provenance tracking for reliable answers.</p>
+          <p class="feat-stack">FastAPI, Qdrant, Elasticsearch, Neo4j, Redis, spaCy</p>
+          <div class="actions">
+            <a class="button" href="project.html?repo=sagrag">Read the README</a>
+            <a class="button quiet" href="https://github.com/atikulmunna/sagrag">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feat flip">
+        <div class="media media-phones">
+          <img class="shot" src="assets/images/smartform-1-pinch-to-start.jpg" alt="SmartForm’s start screen: a figure with a pose skeleton making a pinch gesture, with Squat picked between Curl and Push-up" width="480" height="1040" loading="lazy" decoding="async">
+          <img class="shot" src="assets/images/smartform-2-squat.jpg" alt="Mid-squat with the skeleton traced on the legs, a rep count of 12 marked Perfect and a depth meter at the side" width="480" height="1040" loading="lazy" decoding="async">
+          <img class="shot" src="assets/images/smartform-6-guide.jpg" alt="The squat guide: feet shoulder-width apart, sit back until your thighs are level, stand tall to finish the rep" width="480" height="1040" loading="lazy" decoding="async">
+          <img class="shot" src="assets/images/smartform-7-summary.jpg" alt="Summary after 10 squats: 8 good, 1 shallow and 1 too fast, rated Nearly perfect" width="480" height="1040" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h3>SmartForm</h3>
+          <p class="feat-kicker">AI-based exercise form and rep tracking</p>
+          <p class="feat-desc">Built an on-device Android app for real-time pose and hand tracking to analyze form, count reps and give posture feedback, with gesture-based controls, per-user calibration and robust rep quality scoring.</p>
+          <p class="feat-stack">Kotlin, Jetpack Compose, CameraX, ML Kit, MediaPipe</p>
+          <div class="actions">
+            <a class="button" href="project.html?repo=SmartForm">Read the README</a>
+            <a class="button quiet" href="https://github.com/atikulmunna/SmartForm">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="more">
+        <h3>More projects</h3>
+        <div class="tabs" role="tablist" aria-label="Project areas">
+          <button type="button" role="tab" id="tab-llm-agents" aria-controls="panel-llm-agents" aria-selected="true">LLM &amp; agents</button>
+          <button type="button" role="tab" id="tab-ml-data" aria-controls="panel-ml-data" aria-selected="false">ML &amp; data</button>
+          <button type="button" role="tab" id="tab-developer-tools" aria-controls="panel-developer-tools" aria-selected="false">Developer tools</button>
+          <button type="button" role="tab" id="tab-systems-infra" aria-controls="panel-systems-infra" aria-selected="false">Systems &amp; infra</button>
+          <button type="button" role="tab" id="tab-web-mobile" aria-controls="panel-web-mobile" aria-selected="false">Web &amp; mobile</button>
+          <button type="button" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false">Research</button>
+        </div>
+        <div role="tabpanel" id="panel-llm-agents" aria-labelledby="tab-llm-agents">
+        <ul class="cards">
+        <li class="card">
+        <h4>Research Pilot</h4>
+        <p class="card-desc">Built a closed-loop research agent platform in which 12 specialised agents take a research idea through literature review, hypothesis and experiment design, statistical analysis and peer-review simulation to an evidence-mapped manuscript, with model calls routed by task difficulty.</p>
+        <p class="card-links">
+        <a href="project.html?repo=research-pilot">README</a>
+        <a href="https://github.com/atikulmunna/research-pilot">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Agentoscopy</h4>
+        <p class="card-desc">Built an evaluation harness for LLM agents with sandboxed trials, a budget-enforcing model gateway and statistically sound run comparisons.</p>
+        <p class="card-links">
+        <a href="project.html?repo=Agentoscopy">README</a>
+        <a href="https://github.com/atikulmunna/Agentoscopy">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Common Ground</h4>
+        <p class="card-kicker">AI-Mediated Deliberation Platform</p>
+        <p class="card-desc">Built and deployed a full-stack AI-assisted deliberation platform that transforms multi-participant positions into grounded steelmans, shared foundations, and clearly classified disagreements. Implemented secure authentication, moderation, privacy-aware exports, and email notifications.</p>
+        <p class="card-links">
+        <a href="project.html?repo=common-ground-faceoff">README</a>
+        <a href="https://github.com/atikulmunna/common-ground-faceoff">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>SourceCast</h4>
+        <p class="card-kicker">Evidence-Grounded Media Research Workspace</p>
+        <p class="card-desc">Built and designed an AI-powered research workspace that turns long-form audio and video sources into timestamped transcripts, searchable evidence and citation-backed answers.</p>
+        <p class="card-links">
+        <a href="project.html?repo=SourceCast">README</a>
+        <a href="https://github.com/atikulmunna/SourceCast">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>DevLens</h4>
+        <p class="card-kicker">GitHub Repository Intelligence</p>
+        <p class="card-desc">Built a full-stack AI-powered repository intelligence platform that analyzes GitHub codebases and delivers architecture dashboards plus retrieval-augmented chat over indexed code.</p>
+        <p class="card-links">
+        <a href="project.html?repo=devlens-fullstack">README</a>
+        <a href="https://github.com/atikulmunna/devlens-fullstack">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Ledgerly Invoice Processor</h4>
+        <p class="card-desc">Built a serverless AI invoice processing platform with direct uploads, structured extraction, validation, human review and monitoring.</p>
+        <p class="card-links">
+        <a href="project.html?repo=visual-invoice-processor">README</a>
+        <a href="https://github.com/atikulmunna/visual-invoice-processor">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        </ul>
+        </div>
+        <div role="tabpanel" id="panel-ml-data" aria-labelledby="tab-ml-data" hidden>
+        <ul class="cards">
+        <li class="card">
+        <h4>Realtime Fraud Detection Pipeline</h4>
+        <p class="card-desc">Built an end-to-end fraud detection pipeline with offline training, stream-style scoring, analyst feedback ingestion, online model updates and Prometheus/Grafana observability for latency, anomaly flow and update health.</p>
+        <p class="card-links">
+        <a href="project.html?repo=realtime-fraud-detection-pipeline">README</a>
+        <a href="https://github.com/atikulmunna/realtime-fraud-detection-pipeline">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Dataset Quality Analyzer (DQA)</h4>
+        <p class="card-desc">Built and deployed a secure computer-vision dataset auditing platform for YOLO and COCO, with asynchronous cloud audits, integrity and leakage detection, actionable reports, and automated CI/CD on AWS.</p>
+        <p class="card-links">
+        <a href="project.html?repo=dataset-quality-analyzer">README</a>
+        <a href="https://github.com/atikulmunna/dataset-quality-analyzer">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Predictive Maintenance MLOps Platform</h4>
+        <p class="card-desc">Built an end-to-end predictive maintenance platform with validation-gated ensemble selection, production inference APIs and a dashboard for model decisions and live checks.</p>
+        <p class="card-links">
+        <a href="project.html?repo=predictive-maintenance-mlops">README</a>
+        <a href="https://github.com/atikulmunna/predictive-maintenance-mlops">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        </ul>
+        </div>
+        <div role="tabpanel" id="panel-developer-tools" aria-labelledby="tab-developer-tools" hidden>
+        <ul class="cards">
+        <li class="card">
+        <h4>unuMCP</h4>
+        <p class="card-desc">Built a full-stack platform that turns any OpenAPI specification into a tested, ready-to-ship TypeScript MCP server, using deterministic code generation with a human approval gate, isolated Docker-sandbox testing, and an LLM-powered self-repair loop.</p>
+        <p class="card-links">
+        <a href="project.html?repo=unuMCP">README</a>
+        <a href="https://github.com/atikulmunna/unuMCP">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Loom</h4>
+        <p class="card-kicker">Log-Observer &amp; Monitor</p>
+        <p class="card-desc">Built a high-performance real-time log aggregation CLI with multi-source tailing, structured parsing, resilient rotation handling and a live WebSocket dashboard for throughput, severity trends and health metrics.</p>
+        <p class="card-links">
+        <a href="project.html?repo=loom">README</a>
+        <a href="https://github.com/atikulmunna/loom">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>dgvis</h4>
+        <p class="card-kicker">Dependency Graph Visualizer</p>
+        <p class="card-desc">Built a Python CLI that parses dependencies across 7 ecosystems (npm, pip, Go, Rust, Ruby, Maven, YAML) and builds directed graphs from scratch. Detects cycles, ranks critical packages via PageRank, computes blast-radius impact, and runs offline security (OSV) and license (SPDX) audits, all visualized in an interactive D3.js dashboard.</p>
+        <p class="card-links">
+        <a href="project.html?repo=dependency-visualizer">README</a>
+        <a href="https://github.com/atikulmunna/dependency-visualizer">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Complexity Lens</h4>
+        <p class="card-desc">Built a VS Code extension that displays inline cyclomatic complexity via CodeLens with a sortable sidebar report and JSON/CSV export across JavaScript, TypeScript, Python, Java and C# codebases.</p>
+        <p class="card-links">
+        <a href="project.html?repo=complexity-lens">README</a>
+        <a href="https://github.com/atikulmunna/complexity-lens">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        </ul>
+        </div>
+        <div role="tabpanel" id="panel-systems-infra" aria-labelledby="tab-systems-infra" hidden>
+        <ul class="cards">
+        <li class="card">
+        <h4>VaultCLI</h4>
+        <p class="card-desc">Built a security-focused Python CLI for encrypted file vaults with outer and hidden-volume workflows, including authenticated encryption, passphrase-based key derivation, integrity verification and streaming file handling.</p>
+        <p class="card-links">
+        <a href="project.html?repo=encrypted-file-vault-cli">README</a>
+        <a href="https://github.com/atikulmunna/encrypted-file-vault-cli">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>COWFS</h4>
+        <p class="card-kicker">Copy-on-Write Filesystem</p>
+        <p class="card-desc">Built a userspace copy-on-write filesystem with FUSE that versions every write, supports snapshots/restore/GC/diff and ships with tested CI/CD and automated PyPI releases.</p>
+        <p class="card-links">
+        <a href="project.html?repo=COW-Filesystem">README</a>
+        <a href="https://github.com/atikulmunna/COW-Filesystem">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>TraceBack</h4>
+        <p class="card-kicker">Explainable Backup &amp; Restore Tool</p>
+        <p class="card-desc">Built a Rust-based explainable backup and restore tool with deduplicated snapshots, a guided terminal UI, integrity checks, restore rehearsal, storage analysis and filesystem remote sync.</p>
+        <p class="card-links">
+        <a href="project.html?repo=traceback">README</a>
+        <a href="https://github.com/atikulmunna/traceback">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>High-Throughput Distributed File Service</h4>
+        <p class="card-desc">Built a distributed file service with resumable chunk uploads, HTTP range downloads, checksum validation and reliable state transitions with auth and audit logging.</p>
+        <p class="card-links">
+        <a href="project.html?repo=distributed-file-service">README</a>
+        <a href="https://github.com/atikulmunna/distributed-file-service">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        </ul>
+        </div>
+        <div role="tabpanel" id="panel-web-mobile" aria-labelledby="tab-web-mobile" hidden>
+        <ul class="cards">
+        <li class="card">
+        <h4>Townhall API</h4>
+        <p class="card-desc">Built a production-ready multi-tenant workspace management REST API with passwordless auth, role-based access control and real-time email invitations, deployed live on Railway.</p>
+        <p class="card-links">
+        <a href="project.html?repo=workspace-management-beta">README</a>
+        <a href="https://github.com/atikulmunna/workspace-management-beta">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Decision Archaeology</h4>
+        <p class="card-desc">Built a full-stack decision intelligence platform for capturing time-locked decisions, tracking outcomes and surfacing reasoning patterns through AI-powered analysis.</p>
+        <p class="card-links">
+        <a href="project.html?repo=decision-archaeology">README</a>
+        <a href="https://github.com/atikulmunna/decision-archaeology">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>CivicFix</h4>
+        <p class="card-kicker">Community Issue Reporting Platform</p>
+        <p class="card-desc">Built a full-stack civic-issue reporting platform with map-based reporting, community verification and a role-gated admin workflow that tracks each report from submission to resolution.</p>
+        <p class="card-links">
+        <a href="project.html?repo=civicfix">README</a>
+        <a href="https://github.com/atikulmunna/civicfix">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>WebTorrent P2P Stream App</h4>
+        <p class="card-desc">Built a browser-based P2P watch-party streaming app with WebTorrent/WebRTC that supports room signaling, synchronized playback, chat, reconnect recovery, tracker failover, subtitle upload (.vtt/.srt) and validation reporting.</p>
+        <p class="card-links">
+        <a href="project.html?repo=webtorrent-p2p-stream-app">README</a>
+        <a href="https://github.com/atikulmunna/webtorrent-p2p-stream-app">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Resolve</h4>
+        <p class="card-kicker">Habit Streak Timer</p>
+        <p class="card-desc">Built an offline Android app in Flutter to track habit streaks with a panic mode, relapse insights, milestone notifications and a native Kotlin home-screen widget.</p>
+        <p class="card-links">
+        <a href="project.html?repo=resolve">README</a>
+        <a href="https://github.com/atikulmunna/resolve">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        </ul>
+        </div>
+        <div role="tabpanel" id="panel-research" aria-labelledby="tab-research" hidden>
+        <ul class="cards">
+        <li class="card">
+        <h4>Federated Learning with Differential Privacy</h4>
+        <p class="card-desc">Built a research framework for comparing FedAvg, client-level DP-FedAvg and sample-level DP-SGD across synthetic, MNIST and CIFAR-10 datasets. The project includes configurable federated simulations, RDP privacy accounting, IID/non-IID partitioning, experiment sweeps, report generation and a dashboard for privacy-utility analysis.</p>
+        <p class="card-links">
+        <a href="project.html?repo=dp-federated-learning-framework">README</a>
+        <a href="https://github.com/atikulmunna/dp-federated-learning-framework">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Anomaly-Aware Probabilistic Forecasting for Multivariate Time Series</h4>
+        <p class="card-desc">Built a research framework for joint probabilistic forecasting and anomaly detection on multivariate time series. The project implements MDN-LSTM and regime-aware joint models, full SMD benchmark evaluation, calibrated thresholding, persistence-based false-alarm reduction, CRPS/Energy Score metrics and reproducible experiment reporting with tested pipelines.</p>
+        <p class="card-links">
+        <a href="project.html?repo=anomaly-aware-forecasting">README</a>
+        <a href="https://github.com/atikulmunna/anomaly-aware-forecasting">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>Cross-Chain AI Provenance Verification</h4>
+        <p class="card-desc">Designed and implemented a blockchain protocol for carrying privacy-preserving AI model attestations across chains, combining zero-knowledge verification, permissioned-to-public relay flows and automated end-to-end orchestration.</p>
+        <p class="card-links">
+        <a href="publications/chainattest.html">Overview <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>ArmCortex</h4>
+        <p class="card-kicker">Language-Guided Robotic Arm</p>
+        <p class="card-desc">Built a low-cost robotic arm that follows spoken commands, finds objects with a depth camera and learns from human demonstrations, running fully on a Raspberry Pi 5.</p>
+        <p class="card-links">
+        <a href="project.html?repo=ArmCortex">README</a>
+        <a href="https://github.com/atikulmunna/ArmCortex">Code <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>resQswarm</h4>
+        <p class="card-kicker">Secure Search &amp; Rescue Drone Swarm</p>
+        <p class="card-desc">Building a simulated five-drone search and rescue swarm trained with multi-agent RL, where a backup drone takes command if the mother drone is lost or attacked.</p>
+        <p class="card-links">
+        <a href="publications/resqswarm.html">Overview <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        <li class="card">
+        <h4>flightMight</h4>
+        <p class="card-kicker">Custom Flight Controller</p>
+        <p class="card-desc">Brought up ArduPilot on a custom STM32H743 flight controller and built an onboard GPS spoofing detector, validated in simulation.</p>
+        <p class="card-links">
+        <a href="publications/flightmight.html">Overview <span aria-hidden="true">↗</span></a>
+        </p>
+        </li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="opensource" data-section="Open source">
+      <div class="split">
+        <h2 class="title">Open source</h2>
+        <div>
+          <article class="repo">
+            <a class="repo-name" href="https://github.com/roboflow/rf-detr"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>roboflow/rf-detr</a>
+            <p>Enabled strict mypy type checking across core modules and fixed a model-context bug that reinitialized the detection head against cleared weights, in this real-time detection transformer library.</p>
+            <ul class="prs">
+              <li><a href="https://github.com/roboflow/rf-detr/pull/1270">#1270 merged</a></li>
+              <li><a href="https://github.com/roboflow/rf-detr/pull/1273">#1273 merged</a></li>
+              <li><a href="https://github.com/roboflow/rf-detr/pull/1283">#1283 merged</a></li>
+              <li><a href="https://github.com/roboflow/rf-detr/pull/1288">#1288 merged</a></li>
+              <li><a href="https://github.com/roboflow/rf-detr/pull/1299">#1299 merged</a></li>
+            </ul>
+          </article>
+          <article class="repo">
+            <a class="repo-name" href="https://github.com/roboflow/supervision"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>roboflow/supervision</a>
+            <p>Fixed the pure-NumPy OpenCV fallback so thick annotation borders match OpenCV exactly, correcting every box drawn at the default thickness, in this computer vision utility library.</p>
+            <ul class="prs">
+              <li><a href="https://github.com/roboflow/supervision/pull/2675">#2675 merged</a></li>
+            </ul>
+          </article>
+          <article class="repo">
+            <a class="repo-name" href="https://github.com/kornia/kornia"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>kornia/kornia</a>
+            <p>Added pose error metrics and AUC scoring to kornia.metrics, carrying a stalled contributor branch to completion and fixing silent-broadcast, threshold-truncation and NaN-propagation defects that produced out-of-range AUC values. Also replaced the keypoint API’s bare NotImplementedError raises with messages naming the supported alternative.</p>
+            <ul class="prs">
+              <li><a href="https://github.com/kornia/kornia/pull/3889">#3889 merged</a></li>
+              <li><a href="https://github.com/kornia/kornia/pull/5122">#5122 merged</a></li>
+            </ul>
+          </article>
+          <article class="repo">
+            <a class="repo-name" href="https://github.com/deepset-ai/haystack"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>deepset-ai/haystack</a>
+            <p>Extended mypy checking from the library into the test suite across component directories, fixing list-invariance and protocol-narrowing failures, in this LLM orchestration framework.</p>
+            <ul class="prs">
+              <li><a href="https://github.com/deepset-ai/haystack/pull/12318">#12318 merged</a></li>
+              <li><a href="https://github.com/deepset-ai/haystack/pull/12319">#12319 merged</a></li>
+              <li><a href="https://github.com/deepset-ai/haystack/pull/12333">#12333 merged</a></li>
+              <li><a href="https://github.com/deepset-ai/haystack/pull/12354">#12354 merged</a></li>
+            </ul>
+          </article>
+          <article class="repo">
+            <a class="repo-name" href="https://github.com/apache/airflow"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>apache/airflow</a>
+            <p>Fixed the Amazon provider’s GCSToS3Operator so match_glob filtering is validated after Jinja template rendering.</p>
+            <ul class="prs">
+              <li><a class="open" href="https://github.com/apache/airflow/pull/70723">#70723 open</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research" data-section="Research">
+      <div class="split">
+        <h2 class="title">Research</h2>
+        <div>
+          <article class="pub">
+            <p class="pub-status">Under review · 2026</p>
+            <h3>Artificial Dexterity: A Unified Survey of Robotic Hand Architectures, Multimodal Perception and Embodied AI</h3>
+            <p class="pub-authors"><strong>A. I. Munna</strong>, S. Pramanik, M. A. Qayum and M. Sajjad</p>
+            <p class="pub-venue">IEEE Robotics and Automation Magazine (RAM)</p>
+          </article>
+          <article class="pub">
+            <p class="pub-status">Published · 2026</p>
+            <h3>Edge-Native Autonomous Manipulation: A Hybrid Imitation-Reinforcement Learning Framework on Constrained Hardware</h3>
+            <p class="pub-authors"><strong>A. I. Munna</strong>, G. M. Chishti, M. M. Saigal and S. Pramanik</p>
+            <p class="pub-venue">IEEE 4th International Conference on Artificial Intelligence, Blockchain and Internet of Things</p>
+            <a class="pub-link" href="https://ieeexplore.ieee.org/document/11771294/">IEEE Xplore <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="pub">
+            <p class="pub-status">Published · 2026</p>
+            <h3>Bone Fracture Detection Using Vision Transformers: A Comparative Analysis of the Pooling-based Vision Transformer (PiT) and the Causal Transformer (CaFormer) Models</h3>
+            <p class="pub-authors"><strong>A. I. Munna</strong>, M. I. Khalil, A. Munna, A. Halder, S. Pramanik and A. F. H. Dhrubo</p>
+            <p class="pub-venue">2nd IEEE Conference on Secure and Trustworthy Cyberinfrastructure for IoT and Microelectronics (SaTC)</p>
+            <a class="pub-link" href="https://ieeexplore.ieee.org/document/11542322/">IEEE Xplore <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="pub">
+            <p class="pub-status">Published · 2026</p>
+            <h3>Feature Engineering and Ensemble Classifiers for Robust Cardiovascular Disease Detection</h3>
+            <p class="pub-authors">R. R. Antu, <strong>A. I. Munna</strong>, M. I. Khalil, S. M. Abyad, S. Pramanik and A. F. H. Dhrubo</p>
+            <p class="pub-venue">5th International Conference on Sentiment Analysis and Deep Learning (ICSADL)</p>
+            <a class="pub-link" href="https://ieeexplore.ieee.org/document/11451998/">IEEE Xplore <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="pub">
+            <p class="pub-status">Preprint · 2026</p>
+            <h3>Bengali MemeNet (BMN): A Multimodal Framework for Sentiment Classification of Bengali Memes</h3>
+            <p class="pub-authors">S. Pramanik, R. R. Antu, <strong>A. I. Munna</strong>, M. I. Khalil, S. M. Abyad, N. M. Sifat, A. F. H. Dhrubo, M. A. Qayum and M. Sajjad</p>
+            <p class="pub-venue">ResearchGate preprint</p>
+            <a class="pub-link" href="https://doi.org/10.13140/RG.2.2.15836.65921">ResearchGate <span aria-hidden="true">↗</span></a>
+          </article>
+          <div class="wip">
+            <h3>Works in progress</h3>
+            <ul>
+              <li>ChainAttest: Cross-Chain Verification of Privacy-Preserving ML Attestations from Permissioned to Public Blockchains</li>
+              <li>HAMP: Hardware-Aware Mixed-Precision Quantization via Sensitivity-Guided Evolutionary Search</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" data-section="Contact">
+      <div class="head">
+        <h2 class="title title-xl">Let’s talk</h2>
+        <div>
+          <p class="lede">Open to AI engineering roles, research collaborations and product-focused conversations.</p>
+          <div class="actions">
+            <a class="button" href="mailto:atikulxmunna@gmail.com">Email me</a>
+            <span class="contact-mail">atikulxmunna@gmail.com</span>
+          </div>
+          <ul class="profiles">
+            <li><a class="pill" href="https://www.linkedin.com/in/aimunna">LinkedIn</a></li>
+            <li><a class="pill" href="https://scholar.google.com/citations?hl=en&amp;user=SRi5CiEAAAAJ">Google Scholar</a></li>
+            <li><a class="pill" href="https://www.researchgate.net/profile/Atikul-Munna">ResearchGate</a></li>
+            <li><a class="pill" href="https://github.com/atikulmunna">GitHub</a></li>
+            <li><a class="pill" href="https://discord.gg/WhGUME8YGd">Discord</a></li>
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section section--light" id="about">
-      <div class="section__container">
-        <h2 class="section__title">About Me</h2>
-        <div class="section__content">
-          <div class="about__text">
-            <p>I'm an AI/ML Engineer building production computer vision pipelines and LLM Systems. At <a href="https://www.thedataisland.com/" class="about__link" target="_blank" rel="noopener">The Data Island</a>, I work on Unilever Bangladesh's retail intelligence platform, where our computer vision pipeline processes 1.5M+ field images each month across 600+ SKUs. My work there spans production ML pipeline operations, model training, fine-tuning and deployment and evolving our systems toward more scalable service-oriented architectures.</p>
-            <p>Outside of that, I build agent harnesses, with a focus on what keeps them reliable: sandboxed execution, cost limits and evaluation. I also contribute to open-source machine learning projects and conduct academic research in deep learning and edge AI.</p>
-          </div>
-          <div class="about__education">
-            <div class="education-flow">
-              <div class="education-item">
-                <h4>North South University</h4>
-                <p class="education-degree">BS in Computer Science and Engineering</p>
-                <p class="education-date">January 2022 - December 2025</p>
-                <p class="education-details">Major: Artificial Intelligence</p>
-              </div>
-              <div class="education-item">
-                <h4>Chittagong College</h4>
-                <p class="education-degree">Higher Secondary Certificate (HSC)</p>
-                <p class="education-date">2018 - 2020</p>
-                <p class="education-details">Group: Science</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section section--dark" id="experience">
-      <div class="section__container">
-        <h2 class="section__title">Experience</h2>
-        <div class="section__content">
-          <div class="experience-columns">
-          <div class="timeline">
-            <div class="timeline-item card card--glass">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <div class="timeline-meta">
-                  <span class="timeline-date timeline-date--current">April ’26 to Present</span>
-                  <h3 class="timeline-title">AI Engineer</h3>
-                  <h4 class="timeline-company">The Data Island, Dhaka, Bangladesh</h4>
-                </div>
-                <div class="timeline-description">
-                  <div class="experience-disclosure-list">
-                    <section class="experience-disclosure">
-                      <button type="button" class="experience-toggle btn btn--small btn--glass" aria-expanded="false" aria-controls="experience-junior-responsibilities-panel">
-                        Responsibilities
-                      </button>
-                      <div id="experience-junior-responsibilities-panel" class="experience-panel" hidden>
-                        <ul>
-                          <li>Maintain and operate the U-Lens production Retail Intelligence system, ensuring continuous shelf compliance and reporting for Unilever retail analytics.</li>
-                          <li>Train, fine-tune and deploy AI models to improve detection accuracy and support new SKUs or product categories as they're introduced.</li>
-                          <li>Manage inference and data pipelines for product detection, SKU clustering and classification.</li>
-                          <li>Resolve AI-related production issues and tickets in collaboration with the customer support team.</li>
-                          <li>Build proof-of-concept demos for upcoming projects to validate feasibility.</li>
-                        </ul>
-                      </div>
-                    </section>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="timeline-link" aria-hidden="true"></div>
-            <div class="timeline-item card card--glass">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <div class="timeline-meta">
-                  <span class="timeline-date timeline-date--past">October ’25 to March ’26</span>
-                  <h3 class="timeline-title">AI Engineer Intern, Computer Vision Team</h3>
-                  <h4 class="timeline-company">The Data Island, Dhaka, Bangladesh</h4>
-                </div>
-                <div class="timeline-description">
-                  <div class="experience-disclosure-list">
-                    <section class="experience-disclosure">
-                      <button type="button" class="experience-toggle btn btn--small btn--glass" aria-expanded="false" aria-controls="experience-intern-highlights-panel">
-                        Highlights
-                      </button>
-                      <div id="experience-intern-highlights-panel" class="experience-panel" hidden>
-                        <ul>
-                          <li>Built a pose-estimation research prototype that measures garment-line workers’ hand-motion cadence from overhead video.</li>
-                          <li>Built a data population tool for production database.</li>
-                          <li>Supervised a 4-person team tasked with high-volume data annotation of 450 SKUs.</li>
-                        </ul>
-                      </div>
-                    </section>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="experience-columns__divider" aria-hidden="true"></div>
-          <div class="timeline timeline--single">
-            <div class="timeline-item card card--glass">
-              <div class="timeline-content">
-                <div class="timeline-meta">
-                  <span class="timeline-date timeline-date--current">January ’26 to Present</span>
-                  <h3 class="timeline-title">Graduate Research Assistant</h3>
-                  <h4 class="timeline-company">Systems on Embodied AI Lab (SEAL), North South University</h4>
-                </div>
-                <div class="timeline-description">
-                  <div class="experience-disclosure-list">
-                    <section class="experience-disclosure">
-                      <button type="button" class="experience-toggle btn btn--small btn--glass" aria-expanded="false" aria-controls="experience-seal-responsibilities-panel">
-                        Responsibilities
-                      </button>
-                      <div id="experience-seal-responsibilities-panel" class="experience-panel" hidden>
-                        <ul>
-                          <li>Building the lab's flagship semi-humanoid research platform from the open-source Axon design.</li>
-                          <li>Supervising Senior Design groups working on Robotics and IoT.</li>
-                          <li>Working on Edge AI problems and AI/ML Systems.</li>
-                        </ul>
-                      </div>
-                    </section>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="section section--dark" id="skills">
-      <div class="section__container">
-        <h2 class="section__title">Tools and Technologies</h2>
-        <div class="section__content">
-          <div class="skills-grid">
-            <div class="skill-category card card--glass" data-category="Languages">
-              <h3 class="skill-category__title sr-only">Languages</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">Python</li>
-                <li class="skill-item">JavaScript</li>
-                <li class="skill-item skill-item--primary">TypeScript</li>
-                <li class="skill-item">Bash</li>
-                <li class="skill-item">C</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="LLM/NLP">
-              <h3 class="skill-category__title sr-only">LLM/NLP</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">Hugging Face (Transformers, Accelerate)</li>
-                <li class="skill-item">sentence-transformers</li>
-                <li class="skill-item">spaCy</li>
-                <li class="skill-item">LangChain</li>
-                <li class="skill-item skill-item--primary">LangGraph</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="ML/DL">
-              <h3 class="skill-category__title sr-only">ML/DL</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">PyTorch</li>
-                <li class="skill-item">TensorFlow</li>
-                <li class="skill-item">OpenCV</li>
-                <li class="skill-item">ONNX Runtime</li>
-                <li class="skill-item">TensorRT</li>
-                <li class="skill-item">CUDA</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="Databases">
-              <h3 class="skill-category__title sr-only">Databases</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">Qdrant</li>
-                <li class="skill-item">Elasticsearch</li>
-                <li class="skill-item">Neo4j</li>
-                <li class="skill-item">Redis</li>
-                <li class="skill-item">SQL</li>
-                <li class="skill-item skill-item--primary">PostgreSQL</li>
-                <li class="skill-item">MongoDB</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="Backend and APIs">
-              <h3 class="skill-category__title sr-only">Backend and APIs</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">FastAPI</li>
-                <li class="skill-item">Node.js</li>
-                <li class="skill-item">Express</li>
-                <li class="skill-item">WebSocket</li>
-                <li class="skill-item">Kafka</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="Cloud and DevOps">
-              <h3 class="skill-category__title sr-only">Cloud and DevOps</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">Docker</li>
-                <li class="skill-item skill-item--primary">AWS (Lambda, S3, SQS)</li>
-                <li class="skill-item">GitHub Actions</li>
-                <li class="skill-item">Cloudflare R2</li>
-                <li class="skill-item">OpenTelemetry</li>
-                <li class="skill-item">Prometheus</li>
-                <li class="skill-item">Vercel</li>
-                <li class="skill-item">Railway</li>
-                <li class="skill-item">Render</li>
-                <li class="skill-item">Supabase</li>
-                <li class="skill-item">Upstash</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="Frontend &amp; Visualization">
-              <h3 class="skill-category__title sr-only">Frontend &amp; Visualization</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">React</li>
-                <li class="skill-item skill-item--primary">Next.js</li>
-                <li class="skill-item">Vite</li>
-                <li class="skill-item">Streamlit</li>
-                <li class="skill-item">Gradio</li>
-                <li class="skill-item">Grafana</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="Mobile">
-              <h3 class="skill-category__title sr-only">Mobile</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">Flutter</li>
-                <li class="skill-item">Kotlin</li>
-                <li class="skill-item">Dart</li>
-              </ul>
-            </div>
-            <div class="skill-category card card--glass" data-category="Testing and Quality">
-              <h3 class="skill-category__title sr-only">Testing and Quality</h3>
-              <ul class="skill-list">
-                <li class="skill-item skill-item--primary">Pytest</li>
-                <li class="skill-item">Jest</li>
-                <li class="skill-item">Vitest</li>
-                <li class="skill-item">MyPy</li>
-                <li class="skill-item">Ruff</li>
-                <li class="skill-item">ESLint</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section section--light" id="projects">
-      <div class="section__container">
-        <h2 class="section__title section__title--with-bookmark">
-          <a href="#projects" class="section-bookmark" aria-label="Projects section bookmark">
-            <span class="section-bookmark__icon" aria-hidden="true"></span>
-          </a>
-          <span>Projects</span>
-        </h2>
-        <div class="section__content">
-          <div class="projects-tier">
-            <div class="projects-featured-grid">
-              <article class="project-card project-card--featured card card--glass">
-                <div class="project-card__image project-card__image--contain">
-                  <img src="assets/images/localvision.gif" class="project-card__img-backdrop" alt="" aria-hidden="true" loading="lazy" decoding="async" width="296" height="337">
-                  <img src="assets/images/localvision.gif" alt="localVision detecting and labelling Horlicks jars on a retail shelf in real time" loading="lazy" decoding="async" width="296" height="337">
-                </div>
-                <div class="project-card__content">
-                  <h3 class="project-card__title">localVision: Real-Time Offline Retail Shelf Analysis</h3>
-                  <p class="project-card__description">Built an Android app that identifies and counts retail shelf products + Point of Sales Materials (POSM) in real time entirely on-device, running quantized YOLO26 models through LiteRT; fully offline.</p>
-                  <div class="project-card__tags">
-                    <span class="tag">Kotlin</span>
-                    <span class="tag">CameraX</span>
-                    <span class="tag">LiteRT</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">NumPy</span>
-                    <span class="tag">OpenCV</span>
-                    <span class="tag">YOLO26</span>
-                  </div>
-                  <div class="project-card__links">
-                    <a href="https://github.com/atikulmunna/localvision" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open localVision Real-Time Offline Retail Shelf Analysis GitHub repository">GitHub</a>
-                  </div>
-                </div>
-              </article>
-              <article class="project-card project-card--featured card card--glass">
-                <div class="project-card__image">
-                  <img src="assets/images/cvsight.png" alt="CVSight retail shelf annotation platform projects dashboard preview" loading="lazy" decoding="async" width="2533" height="1323">
-                </div>
-                <div class="project-card__content">
-                  <h3 class="project-card__title">CVSight: Model-Assisted Retail Shelf Annotation Platform</h3>
-                  <p class="project-card__description">Built a self-hosted annotation platform for dense retail shelves that pre-labels products with a detector, suggests SKUs by embedding search and exports signed-off dataset versions with leak-free train/test splits.</p>
-                  <div class="project-card__tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">FastAPI</span>
-                    <span class="tag">PostgreSQL (pgvector)</span>
-                    <span class="tag">React</span>
-                    <span class="tag">TypeScript</span>
-                    <span class="tag">PyTorch</span>
-                    <span class="tag">RF-DETR</span>
-                    <span class="tag">CLIP</span>
-                    <span class="tag">Docker</span>
-                  </div>
-                  <div class="project-card__links">
-                    <a href="https://github.com/atikulmunna/CVSight" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open CVSight Model-Assisted Retail Shelf Annotation Platform GitHub repository">GitHub</a>
-                  </div>
-                </div>
-              </article>
-              <article class="project-card project-card--featured card card--glass">
-                <div class="project-card__image">
-                  <img src="assets/images/sagrag-ui.png" class="project-card__img--upper" alt="SAG-RAG answer view showing the six-step pipeline and a cited answer with its confidence score" loading="lazy" decoding="async" width="1440" height="1360">
-                </div>
-                <div class="project-card__content">
-                  <h3 class="project-card__title">SAG-RAG: Speculative Agentic Graph RAG Platform</h3>
-                  <p class="project-card__description">Built a RAG system combining speculative query planning, hybrid retrieval, reranking and evidence-grounded synthesis with provenance tracking for reliable answers.</p>
-                  <div class="project-card__tags">
-                    <span class="tag">FastAPI</span>
-                    <span class="tag">Qdrant</span>
-                    <span class="tag">Elasticsearch</span>
-                    <span class="tag">Neo4j</span>
-                    <span class="tag">Redis</span>
-                    <span class="tag">spaCy</span>
-                  </div>
-                  <div class="project-card__links">
-                    <a href="https://github.com/atikulmunna/sagrag" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open SAG-RAG GitHub repository">GitHub</a>
-                  </div>
-                </div>
-              </article>
-              <article class="project-card project-card--featured card card--glass">
-                <div class="project-card__image">
-                  <img src="assets/images/smartform.png" alt="SmartForm on three phones: choosing an exercise, counting squats live with a pose overlay, and a rep quality summary" loading="lazy" decoding="async" width="1664" height="1424">
-                </div>
-                <div class="project-card__content">
-                  <h3 class="project-card__title">SmartForm: AI-Based Exercise Form &amp; Rep Tracking</h3>
-                  <p class="project-card__description">Built an on-device Android app for real-time pose and hand tracking to analyze form, count reps and provide posture feedback. Added gesture-based controls and per-user calibration with robust rep quality scoring.</p>
-                  <div class="project-card__tags">
-                    <span class="tag">Kotlin</span>
-                    <span class="tag">Jetpack Compose</span>
-                    <span class="tag">CameraX</span>
-                    <span class="tag">ML Kit</span>
-                    <span class="tag">MediaPipe</span>
-                  </div>
-                  <div class="project-card__links">
-                    <a href="https://github.com/atikulmunna/SmartForm" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open SmartForm GitHub repository">GitHub</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="projects-mobile-reveal" data-project-mobile-reveal hidden>
-            <button
-              type="button"
-              class="projects-mobile-reveal__button"
-              data-project-mobile-reveal-toggle
-              aria-expanded="false"
-              aria-controls="projects-additional-tier"
-            >
-              <span class="projects-mobile-reveal__arrows" aria-hidden="true">
-                <span>&rsaquo;</span>
-                <span>&rsaquo;</span>
-                <span>&rsaquo;</span>
-              </span>
-              <span class="projects-mobile-reveal__label">More projects</span>
-            </button>
-            <div class="projects-mobile-filters" data-project-mobile-filters hidden></div>
-          </div>
-          <div class="projects-tier" id="projects-additional-tier" data-project-additional-tier>
-            <p class="projects-tier__eyebrow projects-tier__eyebrow--with-marker">
-              <span class="projects-tier__marker" aria-hidden="true"></span>
-              <span>Additional Projects</span>
-            </p>
-            <div class="projects-tabs" data-project-tabs hidden></div>
-          <div class="projects-grid" data-project-additional-grid>
-            <article class="project-card card card--glass" data-project-category="llm-agents" id="project-research-pilot" data-project-archive-item>
-              <div class="project-card__image">
-                <img src="assets/images/research-pilot.png" alt="Research Pilot dashboard preview showing the 12-agent research pipeline and claim-evidence map" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Research Pilot</h3>
-                <p class="project-card__description">Built a closed-loop research agent platform in which 12 specialised agents take a research idea through literature review, hypothesis and experiment design, statistical analysis and peer-review simulation to an evidence-mapped manuscript, with model calls routed by task difficulty.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">Anthropic Claude API</span>
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">Pydantic</span>
-                  <span class="tag">Typer</span>
-                  <span class="tag">OpenAlex/arXiv APIs</span>
-                  <span class="tag">pytest</span>
-                  <span class="tag">GitHub Actions</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/research-pilot" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Research Pilot GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="llm-agents">
-              <div class="project-card__image">
-                <img src="assets/images/agentoscopy.png" alt="Agentoscopy run summary dashboard preview with pass rate, cost and per-task trial results" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Agentoscopy</h3>
-                <p class="project-card__description">Built an evaluation harness for LLM agents with sandboxed trials, a budget-enforcing model gateway and statistically sound run comparisons.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">uv</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">SQLite</span>
-                  <span class="tag">Prometheus</span>
-                  <span class="tag">GitHub Actions</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/Agentoscopy" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Agentoscopy GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="llm-agents">
-              <div class="project-card__image">
-                <img src="assets/images/common-ground.png" alt="Common Ground AI-mediated deliberation platform interface preview" loading="lazy" decoding="async" width="2182" height="1330">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Common Ground: AI-Mediated Deliberation Platform</h3>
-                <p class="project-card__description">Built and deployed a full-stack AI-assisted deliberation platform that transforms multi-participant positions into grounded steelmans, shared foundations, and clearly classified disagreements. Implemented secure authentication, moderation, privacy-aware exports, and email notifications.</p>
-                <div class="project-card__tags">
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">Next.js</span>
-                  <span class="tag">React</span>
-                  <span class="tag">Express.js</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">Prisma ORM</span>
-                  <span class="tag">NextAuth</span>
-                  <span class="tag">Zod</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">AWS</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/common-ground-faceoff" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Common Ground AI-Mediated Deliberation Platform GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="llm-agents">
-              <div class="project-card__image">
-                <img src="assets/images/sourcecast.png" alt="SourceCast evidence-grounded media research workspace interface preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">SourceCast: Evidence-Grounded Media Research Workspace</h3>
-                <p class="project-card__description">Built and designed an AI-powered research workspace that turns long-form audio and video sources into timestamped transcripts, searchable evidence and citation-backed answers.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Next.js</span>
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">Python</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">Redis</span>
-                  <span class="tag">ARQ</span>
-                  <span class="tag">Qdrant</span>
-                  <span class="tag">Groq Whisper</span>
-                  <span class="tag">SQLAlchemy</span>
-                  <span class="tag">Alembic</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">Vercel</span>
-                  <span class="tag">Render</span>
-                  <span class="tag">Supabase</span>
-                  <span class="tag">Upstash</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/SourceCast" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open SourceCast Evidence-Grounded Media Research Workspace GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="ml-data">
-              <div class="project-card__image">
-                <img src="assets/images/fraud_detection_dashboard.png" alt="Realtime Fraud Detection Pipeline dashboard preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Realtime Fraud Detection Pipeline</h3>
-                <p class="project-card__description">Built an end-to-end fraud detection pipeline with offline training, stream-style scoring, analyst feedback ingestion, online model updates and Prometheus/Grafana observability for latency, anomaly flow and update health.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">Kafka</span>
-                  <span class="tag">Prometheus</span>
-                  <span class="tag">Grafana</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/realtime-fraud-detection-pipeline" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Realtime Fraud Detection Pipeline GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="systems-infra">
-              <div class="project-card__image">
-                <img src="assets/images/vaultcli.jpg" alt="VaultCLI encrypted file vault command-line interface preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">VaultCLI</h3>
-                <p class="project-card__description">Built a security-focused Python CLI for encrypted file vaults with outer and hidden-volume workflows, including authenticated encryption, passphrase-based key derivation, integrity verification and streaming file handling.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">Typer</span>
-                  <span class="tag">Rich</span>
-                  <span class="tag">Poetry</span>
-                  <span class="tag">MyPy</span>
-                  <span class="tag">Ruff</span>
-                  <span class="tag">Argon2id</span>
-                  <span class="tag">AES-256-GCM</span>
-                  <span class="tag">MsgPack</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/encrypted-file-vault-cli" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open VaultCLI GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="llm-agents">
-              <div class="project-card__image">
-                <img src="assets/images/devlens.png" alt="DevLens repository intelligence dashboard preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">DevLens: GitHub Repository Intelligence</h3>
-                <p class="project-card__description">Built a full-stack AI-powered repository intelligence platform that analyzes GitHub codebases and delivers architecture dashboards plus retrieval-augmented chat over indexed code.</p>
-                <div class="project-card__tags">
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">Redis</span>
-                  <span class="tag">Qdrant</span>
-                  <span class="tag">RQ Workers</span>
-                  <span class="tag">Docker Compose</span>
-                  <span class="tag">JavaScript</span>
-                  <span class="tag">Node.js</span>
-                  <span class="tag">GitHub Actions</span>
-                  <span class="tag">Railway</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/devlens-fullstack" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open DevLens GitHub Repository Intelligence GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="web-mobile">
-              <div class="project-card__image">
-                <img src="assets/images/workspace-management.png" alt="Townhall API workspace management interface preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Townhall API</h3>
-                <p class="project-card__description">Built a production-ready multi-tenant workspace management REST API with passwordless auth, role-based access control and real-time email invitations, deployed live on Railway.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Node.js</span>
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">Express</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">Prisma</span>
-                  <span class="tag">Zod</span>
-                  <span class="tag">JWT</span>
-                  <span class="tag">Nodemailer</span>
-                  <span class="tag">OpenAPI 3.1</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">Railway</span>
-                  <span class="tag">Jest</span>
-                  <span class="tag">GitHub Actions</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/workspace-management-beta" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Townhall API GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="web-mobile">
-              <div class="project-card__image">
-                <img src="assets/images/decision-arch.png" alt="Decision Archaeology decision intelligence platform preview" loading="lazy" decoding="async" width="1938" height="1336">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Decision Archaeology</h3>
-                <p class="project-card__description">Built a full-stack decision intelligence platform for capturing time-locked decisions, tracking outcomes and surfacing reasoning patterns through AI-powered analysis.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Next.js</span>
-                  <span class="tag">React</span>
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">Tailwind CSS</span>
-                  <span class="tag">Prisma</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">Clerk</span>
-                  <span class="tag">Cloudflare R2</span>
-                  <span class="tag">Upstash QStash</span>
-                  <span class="tag">Resend</span>
-                  <span class="tag">Vitest</span>
-                  <span class="tag">ESLint</span>
-                  <span class="tag">Vercel</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/decision-archaeology" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Decision Archaeology GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="web-mobile">
-              <div class="project-card__image">
-                <img src="assets/images/civicfix.png" alt="CivicFix community issue reporting platform interface preview" loading="lazy" decoding="async" width="2273" height="1226">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">CivicFix: Community Issue Reporting Platform</h3>
-                <p class="project-card__description">Built a full-stack civic-issue reporting platform with map-based reporting, community verification and a role-gated admin workflow that tracks each report from submission to resolution.</p>
-                <div class="project-card__tags">
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">Node.js</span>
-                  <span class="tag">Next.js</span>
-                  <span class="tag">React</span>
-                  <span class="tag">Tailwind CSS</span>
-                  <span class="tag">Express</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">PostGIS</span>
-                  <span class="tag">Docker</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/civicfix" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open CivicFix Community Issue Reporting Platform GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="web-mobile">
-              <div class="project-card__image">
-                <img src="assets/images/webtorrent.png" alt="WebTorrent P2P Stream App watch-party streaming interface preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">WebTorrent P2P Stream App</h3>
-                <p class="project-card__description">Built a browser-based P2P watch-party streaming app with WebTorrent/WebRTC that supports room signaling, synchronized playback, chat, reconnect recovery, tracker failover, subtitle upload (.vtt/.srt) and validation reporting.</p>
-                <div class="project-card__tags">
-                  <span class="tag">React</span>
-                  <span class="tag">Vite</span>
-                  <span class="tag">Node.js</span>
-                  <span class="tag">Express</span>
-                  <span class="tag">Socket.io</span>
-                  <span class="tag">WebTorrent</span>
-                  <span class="tag">WebRTC</span>
-                  <span class="tag">bittorrent-tracker</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/webtorrent-p2p-stream-app" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open WebTorrent P2P Stream App GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="systems-infra">
-              <div class="project-card__image">
-                <img src="assets/images/cowfs.png" alt="COWFS Copy-on-Write Filesystem interface preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">COWFS: Copy-on-Write Filesystem</h3>
-                <p class="project-card__description">Built a userspace copy-on-write filesystem with FUSE that versions every write, supports snapshots/restore/GC/diff and ships with tested CI/CD and automated PyPI releases.</p>
-                <div class="project-card__tags">
-                  <span class="tag">pyfuse3 (FUSE)</span>
-                  <span class="tag">SQLite</span>
-                  <span class="tag">Typer</span>
-                  <span class="tag">Rich</span>
-                  <span class="tag">Pytest</span>
-                  <span class="tag">Ruff</span>
-                  <span class="tag">MyPy</span>
-                  <span class="tag">GitHub Actions</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/COW-Filesystem" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open COWFS Copy-on-Write Filesystem GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="systems-infra">
-              <div class="project-card__image">
-                <img src="assets/images/traceback.png" alt="TraceBack explainable backup and restore tool interface preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">TraceBack: Explainable Backup &amp; Restore Tool</h3>
-                <p class="project-card__description">Built a Rust-based explainable backup and restore tool with deduplicated snapshots, a guided terminal UI, integrity checks, restore rehearsal, storage analysis and filesystem remote sync.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Rust</span>
-                  <span class="tag">Cargo</span>
-                  <span class="tag">Ratatui</span>
-                  <span class="tag">Crossterm</span>
-                  <span class="tag">Clap</span>
-                  <span class="tag">Serde</span>
-                  <span class="tag">BLAKE3</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/traceback" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open TraceBack Explainable Backup and Restore Tool GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="developer-tools">
-              <div class="project-card__image">
-                <img src="assets/images/unumcp.png" alt="unuMCP OpenAPI to MCP server build pipeline preview" loading="lazy" decoding="async" width="1794" height="1272">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">unuMCP</h3>
-                <p class="project-card__description">Built a full-stack platform that turns any OpenAPI specification into a tested, ready-to-ship TypeScript MCP server, using deterministic code generation with a human approval gate, isolated Docker-sandbox testing, and an LLM-powered self-repair loop.</p>
-                <div class="project-card__tags">
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">React</span>
-                  <span class="tag">Next.js</span>
-                  <span class="tag">NestJS</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">AWS</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/unuMCP" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open unuMCP GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="ml-data">
-              <div class="project-card__image">
-                <img src="assets/images/dqa_web_dashboard.png" alt="Dataset Quality Analyzer web dashboard preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Dataset Quality Analyzer (DQA)</h3>
-                <p class="project-card__description">Built and deployed a secure computer-vision dataset auditing platform for YOLO and COCO, with asynchronous cloud audits, integrity and leakage detection, actionable reports, and automated CI/CD on AWS.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">AWS</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">Terraform</span>
-                  <span class="tag">GitHub Actions</span>
-                  <span class="tag">Pytest</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/dataset-quality-analyzer" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Dataset Quality Analyzer GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="ml-data">
-              <div class="project-card__image">
-                <img src="assets/images/streamlit_overview.png" alt="Predictive Maintenance MLOps Streamlit overview preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Predictive Maintenance MLOps Platform</h3>
-                <p class="project-card__description">Built an end-to-end predictive maintenance platform with validation-gated ensemble selection, production inference APIs and a dashboard for model decisions and live checks.</p>
-                <div class="project-card__tags">
-                  <span class="tag">XGBoost</span>
-                  <span class="tag">TensorFlow</span>
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">Streamlit</span>
-                  <span class="tag">MLflow</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/predictive-maintenance-mlops" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Predictive Maintenance MLOps Platform GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="llm-agents">
-              <div class="project-card__image">
-                <img src="assets/images/invoice_operations.png" alt="Ledgerly Invoice Processor workflow preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Ledgerly Invoice Processor</h3>
-                <p class="project-card__description">Built a serverless AI invoice processing platform with direct uploads, structured extraction, validation, human review and monitoring.</p>
-                <div class="project-card__tags">
-                  <span class="tag">AWS (Lambda, S3)</span>
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">Pydantic</span>
-                  <span class="tag">Boto3</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">GitHub Actions</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/visual-invoice-processor" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Ledgerly Invoice Processor GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="systems-infra" id="project-dfs" data-project-archive-item>
-              <div class="project-card__image">
-                <img src="assets/images/dfs.png" alt="High-Throughput Distributed File Service interface preview" loading="lazy" decoding="async" width="1396" height="1141">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">High-Throughput Distributed File Service</h3>
-                <p class="project-card__description">Built a distributed file service with resumable chunk uploads, HTTP range downloads, checksum validation and reliable state transitions with auth and audit logging.</p>
-                <div class="project-card__tags">
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">PostgreSQL</span>
-                  <span class="tag">AWS S3/R2</span>
-                  <span class="tag">Redis</span>
-                  <span class="tag">AWS SQS</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/distributed-file-service" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open High-Throughput Distributed File Service GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="developer-tools" id="project-loom" data-project-archive-item>
-              <div class="project-card__image">
-                <img src="assets/images/loom_dashboard.png" alt="Loom log observer and monitor dashboard preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Loom: Log-Observer &amp; Monitor</h3>
-                <p class="project-card__description">Built a high-performance real-time log aggregation CLI with multi-source tailing, structured parsing, resilient rotation handling and a live WebSocket dashboard for throughput, severity trends and health metrics.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Go</span>
-                  <span class="tag">Gin</span>
-                  <span class="tag">WebSocket</span>
-                  <span class="tag">fsnotify</span>
-                  <span class="tag">Cobra</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/loom" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Loom GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="developer-tools">
-              <div class="project-card__image">
-                <img src="assets/images/dependency-biz.png" alt="dgvis dependency graph visualizer interface preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">dgvis: Dependency Graph Visualizer</h3>
-                <p class="project-card__description">Built a Python CLI that parses dependencies across 7 ecosystems (npm, pip, Go, Rust, Ruby, Maven, YAML) and builds directed graphs from scratch. Detects cycles, ranks critical packages via PageRank, computes blast-radius impact, and runs offline security (OSV) and license (SPDX) audits, all visualized in an interactive D3.js dashboard.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">Click</span>
-                  <span class="tag">D3.js</span>
-                  <span class="tag">PyYAML</span>
-                  <span class="tag">GitHub Actions</span>
-                  <span class="tag">HTML/CSS/JS</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/dependency-visualizer" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open dgvis Dependency Graph Visualizer GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="web-mobile">
-              <div class="project-card__image">
-                <img src="assets/images/resolve.jpg" alt="Resolve habit streak timer Android app preview" loading="lazy" decoding="async" width="1080" height="1242">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Resolve: Habit Streak Timer</h3>
-                <p class="project-card__description">Built an offline Android app in Flutter to track habit streaks with a panic mode, relapse insights, milestone notifications and a native Kotlin home-screen widget.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Flutter</span>
-                  <span class="tag">Dart</span>
-                  <span class="tag">Kotlin</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/resolve" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Resolve Habit Streak Timer GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="developer-tools">
-              <div class="project-card__image">
-                <img src="assets/images/complexity_lens.png" alt="Complexity Lens VS Code extension report and CodeLens preview" loading="lazy" decoding="async" width="1280" height="720">
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Complexity Lens</h3>
-                <p class="project-card__description">Built a VS Code extension that displays inline cyclomatic complexity via CodeLens with a sortable sidebar report and JSON/CSV export across JavaScript, TypeScript, Python, Java and C# codebases.</p>
-                <div class="project-card__tags">
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">VS Code API</span>
-                  <span class="tag">CodeLens</span>
-                  <span class="tag">Static Analysis</span>
-                  <span class="tag">JSON/CSV Export</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/complexity-lens" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Complexity Lens GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="research">
-              <div class="project-card__image project-card__placeholder project-card__image--research research-art research-art--federated" aria-hidden="true">
-                <span class="research-thumb__grid"></span>
-                <svg class="research-art__svg" viewBox="0 0 200 120" focusable="false">
-                  <path class="rt-faint" d="M40 82 L100 41 M80 82 L100 41 M120 82 L100 41 M160 82 L100 41"></path>
-                  <path class="rt-fl__update" pathLength="1" d="M40 82 L100 41"></path>
-                  <path class="rt-fl__update rt-fl__update--2" pathLength="1" d="M120 82 L100 41"></path>
-                  <path class="rt-fl__update rt-fl__update--3" pathLength="1" d="M80 82 L100 41"></path>
-                  <path class="rt-fl__update rt-fl__update--4" pathLength="1" d="M160 82 L100 41"></path>
-                  <circle class="rt-fl__aggregate" cx="100" cy="30" r="11"></circle>
-                  <circle class="rt-line rt-fill-dark" cx="100" cy="30" r="11"></circle>
-                  <path class="rt-faint" d="M95 34 L100 25.5 L105 34 Z"></path>
-                  <circle class="rt-dot" cx="100" cy="25.5" r="1.7"></circle>
-                  <circle class="rt-dot" cx="95" cy="34" r="1.7"></circle>
-                  <circle class="rt-dot" cx="105" cy="34" r="1.7"></circle>
-                  <circle class="rt-fl__noise" cx="40" cy="91.5" r="14"></circle>
-                  <rect class="rt-line rt-fill-dark" x="34" y="82" width="12" height="19" rx="2.5"></rect>
-                  <line class="rt-faint" x1="38" y1="97.5" x2="42" y2="97.5"></line>
-                  <circle class="rt-fl__noise" cx="80" cy="91.5" r="14"></circle>
-                  <rect class="rt-line rt-fill-dark" x="74" y="82" width="12" height="19" rx="2.5"></rect>
-                  <line class="rt-faint" x1="78" y1="97.5" x2="82" y2="97.5"></line>
-                  <circle class="rt-fl__noise" cx="120" cy="91.5" r="14"></circle>
-                  <rect class="rt-line rt-fill-dark" x="114" y="82" width="12" height="19" rx="2.5"></rect>
-                  <line class="rt-faint" x1="118" y1="97.5" x2="122" y2="97.5"></line>
-                  <circle class="rt-fl__noise" cx="160" cy="91.5" r="14"></circle>
-                  <rect class="rt-line rt-fill-dark" x="154" y="82" width="12" height="19" rx="2.5"></rect>
-                  <line class="rt-faint" x1="158" y1="97.5" x2="162" y2="97.5"></line>
-                </svg>
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Federated Learning with Differential Privacy</h3>
-                <p class="project-card__description">Built a research framework for comparing FedAvg, client-level DP-FedAvg and sample-level DP-SGD across synthetic, MNIST and CIFAR-10 datasets. The project includes configurable federated simulations, RDP privacy accounting, IID/non-IID partitioning, experiment sweeps, report generation and a dashboard for privacy-utility analysis.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Federated Learning</span>
-                  <span class="tag">Differential Privacy</span>
-                  <span class="tag">RDP Accounting</span>
-                  <span class="tag">MNIST</span>
-                  <span class="tag">CIFAR-10</span>
-                  <span class="tag">Experiment Sweeps</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/dp-federated-learning-framework" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Federated Learning with Differential Privacy GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="research">
-              <div class="project-card__image project-card__placeholder project-card__image--research research-art research-art--forecasting" aria-hidden="true">
-                <span class="research-thumb__grid"></span>
-                <svg class="research-art__svg" viewBox="0 0 200 120" focusable="false">
-                  <line class="rt-faint" x1="24" y1="100" x2="176" y2="100"></line>
-                  <line class="rt-forecast__now" x1="100" y1="16" x2="100" y2="100"></line>
-                  <path class="rt-forecast__band" d="M100 56 L176 30 L176 80 Z"></path>
-                  <path class="rt-forecast__mean" d="M100 56 L176 55"></path>
-                  <path class="rt-line" d="M24 72 L34 64 L44 70 L54 58 L64 64 L74 54 L84 60 L94 52 L100 56"></path>
-                  <path class="rt-forecast__actual" pathLength="1" d="M100 56 L112 52 L124 55 L132 48 L138 24 L144 50 L156 53 L168 49 L176 52"></path>
-                  <g class="rt-forecast__anomaly">
-                  <circle class="rt-forecast__ring" cx="138" cy="24" r="7"></circle>
-                  <circle class="rt-dot" cx="138" cy="24" r="2.4"></circle>
-                  </g>
-                </svg>
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Anomaly-Aware Probabilistic Forecasting for Multivariate Time Series</h3>
-                <p class="project-card__description">Built a research framework for joint probabilistic forecasting and anomaly detection on multivariate time series. The project implements MDN-LSTM and regime-aware joint models, full SMD benchmark evaluation, calibrated thresholding, persistence-based false-alarm reduction, CRPS/Energy Score metrics and reproducible experiment reporting with tested pipelines.</p>
-                <div class="project-card__tags">
-                  <span class="tag">MDN-LSTM</span>
-                  <span class="tag">Time Series</span>
-                  <span class="tag">Anomaly Detection</span>
-                  <span class="tag">SMD Benchmark</span>
-                  <span class="tag">CRPS</span>
-                  <span class="tag">Energy Score</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/anomaly-aware-forecasting" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open Anomaly-Aware Probabilistic Forecasting GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="research">
-              <div class="project-card__image project-card__placeholder project-card__image--research research-art research-art--provenance" aria-hidden="true">
-                <span class="research-thumb__grid"></span>
-                <svg class="research-art__svg" viewBox="0 0 200 120" focusable="false">
-                  <path class="rt-line" d="M34 37 H40 M54 37 H60"></path>
-                  <rect class="rt-line rt-fill-dark" x="20" y="30" width="14" height="14" rx="2"></rect>
-                  <rect class="rt-line rt-fill-dark" x="40" y="30" width="14" height="14" rx="2"></rect>
-                  <rect class="rt-line rt-fill-dark" x="60" y="30" width="14" height="14" rx="2"></rect>
-                  <circle class="rt-dot rt-chain__model" cx="67" cy="37" r="2.4"></circle>
-                  <path class="rt-chain__relay" d="M74 37 C104 37 96 85 126 85"></path>
-                  <path class="rt-chain__token" pathLength="1" d="M74 37 C104 37 96 85 126 85"></path>
-                  <g class="rt-chain__zk">
-                  <rect class="rt-line rt-fill-dark" x="94" y="55" width="12" height="12" rx="2" transform="rotate(45 100 61)"></rect>
-                  <circle class="rt-dot" cx="100" cy="61" r="1.6"></circle>
-                  </g>
-                  <path class="rt-line" d="M140 85 H146 M160 85 H166"></path>
-                  <rect class="rt-line rt-fill-dark" x="126" y="78" width="14" height="14" rx="2"></rect>
-                  <rect class="rt-line rt-fill-dark" x="146" y="78" width="14" height="14" rx="2"></rect>
-                  <rect class="rt-line rt-fill-dark" x="166" y="78" width="14" height="14" rx="2"></rect>
-                  <path class="rt-chain__check" d="M129.5 85 L132 87.5 L136.5 82"></path>
-                </svg>
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">Cross-Chain AI Provenance Verification<span class="project-card__lock" role="img" aria-label="Private"><svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.1a3 3 0 0 1 6 0v2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><rect x="2.8" y="7.2" width="10.4" height="7.6" rx="1.8" fill="currentColor"></rect></svg></span></h3>
-                <p class="project-card__description">Designed and implemented a blockchain protocol for carrying privacy-preserving AI model attestations across chains, combining zero-knowledge verification, permissioned-to-public relay flows and automated end-to-end orchestration.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Blockchain</span>
-                  <span class="tag">Zero Knowledge</span>
-                  <span class="tag">AI Provenance</span>
-                  <span class="tag">Cross-Chain</span>
-                  <span class="tag">Attestations</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="publications/chainattest.html" class="btn btn--small btn--glass" data-card-detail aria-label="Read the Cross-Chain AI Provenance Verification research summary">Overview</a>
-                </div>
-              </div>
-            </article>
-            <div class="projects-subgroup" data-project-category="research" data-project-subgroup>
-              <span class="projects-subgroup__marker" aria-hidden="true"></span>
-              <h3 class="projects-subgroup__title">Robotics &amp; Edge AI</h3>
-              <span class="projects-subgroup__rule" aria-hidden="true"></span>
-            </div>
-            <article class="project-card card card--glass" data-project-category="research">
-              <div class="project-card__image project-card__placeholder project-card__image--research research-art research-art--arm" aria-hidden="true">
-                <span class="research-thumb__grid"></span>
-                <svg class="research-art__svg" viewBox="0 0 200 120" focusable="false">
-                  <line class="rt-faint" x1="18" y1="100.5" x2="182" y2="100.5"></line>
-                  <g class="rt-arm__target">
-                  <circle class="rt-cube" cx="114" cy="95.5" r="5"></circle>
-                  <path class="rt-arm__bbox" d="M106 91 V87 H110 M118 87 H122 V91 M122 100 V104 H118 M110 104 H106 V100"></path>
-                  </g>
-                  <line class="rt-line" x1="38" y1="28" x2="38" y2="36"></line>
-                  <rect class="rt-line rt-fill-dark" x="22" y="36" width="32" height="64.5" rx="10"></rect>
-                  <path class="rt-faint" d="M30 54 H46 M30 60 H46"></path>
-                  <rect class="rt-line rt-fill-dark" x="27" y="10" width="22" height="18" rx="7"></rect>
-                  <line class="rt-arm__eye" x1="35" y1="19" x2="45" y2="19"></line>
-                  <g class="rt-arm__upper">
-                  <line class="rt-limb" x1="58" y1="44" x2="58" y2="80"></line>
-                  <line class="rt-limb-core" x1="58" y1="44" x2="58" y2="80"></line>
-                  <g class="rt-arm__fore">
-                  <line class="rt-limb" x1="58" y1="80" x2="92" y2="80"></line>
-                  <line class="rt-limb-core" x1="58" y1="80" x2="92" y2="80"></line>
-                  <g class="rt-arm__hand">
-                  <circle class="rt-cube rt-arm__held" cx="106" cy="80" r="5"></circle>
-                  <line class="rt-line rt-arm__thumb" x1="96" y1="84.5" x2="101" y2="89"></line>
-                  <rect class="rt-line rt-fill-dark" x="91" y="75.5" width="10" height="9" rx="3"></rect>
-                  <g class="rt-arm__fingers">
-                  <line class="rt-line" x1="101" y1="77" x2="108" y2="77"></line>
-                  <line class="rt-line" x1="101" y1="80" x2="109" y2="80"></line>
-                  <line class="rt-line" x1="101" y1="83" x2="108" y2="83"></line>
-                  </g>
-                  </g>
-                  <circle class="rt-line rt-fill-dark" cx="92" cy="80" r="2.6"></circle>
-                  </g>
-                  <circle class="rt-line rt-fill-dark" cx="58" cy="80" r="3.4"></circle>
-                  </g>
-                  <circle class="rt-line rt-fill-dark" cx="58" cy="44" r="6"></circle>
-                  <g class="rt-arm__voice rt-detail">
-                  <line class="rt-line" x1="58" y1="16" x2="58" y2="22"></line>
-                  <line class="rt-line" x1="62" y1="13" x2="62" y2="25"></line>
-                  <line class="rt-line" x1="66" y1="15" x2="66" y2="23"></line>
-                  </g>
-                </svg>
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">ArmCortex: Language-Guided Robotic Arm</h3>
-                <p class="project-card__description">Built a low-cost robotic arm that follows spoken commands, finds objects with a depth camera and learns from human demonstrations, running fully on a Raspberry Pi 5.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">PyTorch</span>
-                  <span class="tag">Stable-Baselines3</span>
-                  <span class="tag">RT-DETR</span>
-                  <span class="tag">Ollama</span>
-                  <span class="tag">Arduino</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="https://github.com/atikulmunna/ArmCortex" class="btn btn--small btn--glass" target="_blank" rel="noopener" aria-label="Open ArmCortex GitHub repository">GitHub</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="research">
-              <div class="project-card__image project-card__placeholder project-card__image--research research-art research-art--swarm" aria-hidden="true">
-                <span class="research-thumb__grid"></span>
-                <svg class="research-art__svg" viewBox="0 0 200 120" focusable="false">
-                  <line class="rt-swarm__sweep rt-detail" x1="30" y1="14" x2="30" y2="110"></line>
-                  <g class="rt-swarm__links rt-swarm__links--a">
-                    <line class="rt-link" x1="100" y1="50" x2="54" y2="32"></line>
-                    <line class="rt-link" x1="100" y1="50" x2="146" y2="32"></line>
-                    <line class="rt-link" x1="100" y1="50" x2="64" y2="86"></line>
-                    <line class="rt-link" x1="100" y1="50" x2="136" y2="86"></line>
-                  </g>
-                  <g class="rt-swarm__links rt-swarm__links--b">
-                    <line class="rt-link" x1="54" y1="32" x2="146" y2="32"></line>
-                    <line class="rt-link" x1="54" y1="32" x2="64" y2="86"></line>
-                    <line class="rt-link" x1="54" y1="32" x2="136" y2="86"></line>
-                  </g>
-                  <g class="rt-swarm__ring">
-                    <circle class="rt-swarm__ring-pulse" cx="0" cy="0" r="13"></circle>
-                  </g>
-                  <g transform="translate(100 50)">
-                    <g class="rt-bob rt-swarm__mother">
-                      <path class="rt-line" d="M-7 -7 L7 7 M-7 7 L7 -7"></path>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="7" r="3.8"></circle>
-                      <rect class="rt-line rt-fill-dark" x="-2.6" y="-2.6" width="5.2" height="5.2" rx="1"></rect>
-                    </g>
-                  </g>
-                  <g transform="translate(54 32)">
-                    <g class="rt-bob rt-bob--2">
-                      <path class="rt-line" d="M-7 -7 L7 7 M-7 7 L7 -7"></path>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="7" r="3.8"></circle>
-                      <rect class="rt-line rt-fill-dark" x="-2.6" y="-2.6" width="5.2" height="5.2" rx="1"></rect>
-                    </g>
-                  </g>
-                  <g transform="translate(146 32)">
-                    <g class="rt-bob rt-bob--3">
-                      <path class="rt-line" d="M-7 -7 L7 7 M-7 7 L7 -7"></path>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="7" r="3.8"></circle>
-                      <rect class="rt-line rt-fill-dark" x="-2.6" y="-2.6" width="5.2" height="5.2" rx="1"></rect>
-                    </g>
-                  </g>
-                  <g transform="translate(64 86)">
-                    <g class="rt-bob rt-bob--4">
-                      <path class="rt-line" d="M-7 -7 L7 7 M-7 7 L7 -7"></path>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="7" r="3.8"></circle>
-                      <rect class="rt-line rt-fill-dark" x="-2.6" y="-2.6" width="5.2" height="5.2" rx="1"></rect>
-                    </g>
-                  </g>
-                  <g transform="translate(136 86)">
-                    <g class="rt-bob rt-bob--5">
-                      <path class="rt-line" d="M-7 -7 L7 7 M-7 7 L7 -7"></path>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="-7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="-7" cy="7" r="3.8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="7" cy="7" r="3.8"></circle>
-                      <rect class="rt-line rt-fill-dark" x="-2.6" y="-2.6" width="5.2" height="5.2" rx="1"></rect>
-                    </g>
-                  </g>
-                  <g class="rt-detail" transform="translate(170 104)">
-                    <path class="rt-line" d="M-2.5 0 H2.5 M0 -2.5 V2.5"></path>
-                    <circle class="rt-swarm__ping" cx="0" cy="0" r="6"></circle>
-                  </g>
-                </svg>
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">resQswarm: Secure Search &amp; Rescue Drone Swarm<span class="project-card__lock" role="img" aria-label="Private"><svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.1a3 3 0 0 1 6 0v2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><rect x="2.8" y="7.2" width="10.4" height="7.6" rx="1.8" fill="currentColor"></rect></svg></span></h3>
-                <p class="project-card__description">Building a simulated five-drone search and rescue swarm trained with multi-agent RL, where a backup drone takes command if the mother drone is lost or attacked.</p>
-                <div class="project-card__tags">
-                  <span class="tag">Python</span>
-                  <span class="tag">PyTorch</span>
-                  <span class="tag">Multi-Agent RL</span>
-                  <span class="tag">VMAS</span>
-                  <span class="tag">PyBullet</span>
-                  <span class="tag">Ed25519</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="publications/resqswarm.html" class="btn btn--small btn--glass" data-card-detail aria-label="Read the resQswarm research summary">Overview</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card card card--glass" data-project-category="research">
-              <div class="project-card__image project-card__placeholder project-card__image--research research-art research-art--flight" aria-hidden="true">
-                <span class="research-thumb__grid"></span>
-                <svg class="research-art__svg" viewBox="0 0 200 120" focusable="false">
-                  <g class="rt-detail" transform="translate(30 24)">
-                    <g transform="rotate(-30)">
-                      <path class="rt-line" d="M-6 0 H-3.5 M3.5 0 H6"></path>
-                      <rect class="rt-line rt-fill-dark" x="-14" y="-2.6" width="8" height="5.2" rx="0.6"></rect>
-                      <rect class="rt-line rt-fill-dark" x="6" y="-2.6" width="8" height="5.2" rx="0.6"></rect>
-                      <rect class="rt-line rt-fill-dark" x="-3.5" y="-3.5" width="7" height="7" rx="1.2"></rect>
-                      <path class="rt-faint" d="M-10 -2.6 V2.6 M10 -2.6 V2.6"></path>
-                    </g>
-                    <path class="rt-flight__wave" d="M10.97 0.77 A11 11 0 0 1 7.36 8.17"></path>
-                    <path class="rt-flight__wave rt-flight__wave--2" d="M16.96 1.19 A17 17 0 0 1 11.38 12.63"></path>
-                    <path class="rt-flight__wave rt-flight__wave--3" d="M22.94 1.6 A23 23 0 0 1 15.39 17.09"></path>
-                  </g>
-                  <g class="rt-flight__tether">
-                    <line class="rt-link" x1="96" y1="56" x2="122" y2="50"></line>
-                  </g>
-                  <g class="rt-flight__ghost">
-                    <g transform="translate(96 56)">
-                      <path class="rt-ghost" d="M-18 -12 L18 12 M-18 12 L18 -12"></path>
-                      <circle class="rt-ghost" cx="-18" cy="-12" r="8"></circle>
-                      <circle class="rt-ghost" cx="18" cy="-12" r="8"></circle>
-                      <circle class="rt-ghost" cx="-18" cy="12" r="8"></circle>
-                      <circle class="rt-ghost" cx="18" cy="12" r="8"></circle>
-                    </g>
-                  </g>
-                  <g transform="translate(96 56)">
-                    <g class="rt-bob">
-                      <circle class="rt-flight__alert" cx="0" cy="0" r="30"></circle>
-                      <path class="rt-line" d="M-18 -12 L18 12 M-18 12 L18 -12"></path>
-                      <circle class="rt-line rt-fill-dark" cx="-18" cy="-12" r="8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="18" cy="-12" r="8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="-18" cy="12" r="8"></circle>
-                      <circle class="rt-line rt-fill-dark" cx="18" cy="12" r="8"></circle>
-                      <line class="rt-flight__blade" x1="-24" y1="-12" x2="-12" y2="-12"></line>
-                      <line class="rt-flight__blade" x1="12" y1="-12" x2="24" y2="-12"></line>
-                      <line class="rt-flight__blade" x1="-24" y1="12" x2="-12" y2="12"></line>
-                      <line class="rt-flight__blade" x1="12" y1="12" x2="24" y2="12"></line>
-                      <rect class="rt-line rt-fill-dark" x="-6" y="-6" width="12" height="12" rx="1.5"></rect>
-                      <path class="rt-faint" d="M-9 -3 H-6 M-9 0 H-6 M-9 3 H-6 M6 -3 H9 M6 0 H9 M6 3 H9"></path>
-                    </g>
-                  </g>
-                  <g class="rt-detail">
-                    <path class="rt-faint" d="M142 84 V104 H188"></path>
-                    <line class="rt-flight__threshold" x1="142" y1="92" x2="188" y2="92"></line>
-                    <path class="rt-flight__score" pathLength="1" d="M142 103 C158 102.5 170 100 186 86"></path>
-                    <path class="rt-flight__flag" d="M184 72 L189 80 H179 Z M184 75.5 V77.5"></path>
-                  </g>
-                </svg>
-              </div>
-              <div class="project-card__content">
-                <h3 class="project-card__title">flightMight: Custom Flight Controller<span class="project-card__lock" role="img" aria-label="Private"><svg class="lock-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.1a3 3 0 0 1 6 0v2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><rect x="2.8" y="7.2" width="10.4" height="7.6" rx="1.8" fill="currentColor"></rect></svg></span></h3>
-                <p class="project-card__description">Brought up ArduPilot on a custom STM32H743 flight controller and built an onboard GPS spoofing detector, validated in simulation.</p>
-                <div class="project-card__tags">
-                  <span class="tag">ArduPilot</span>
-                  <span class="tag">STM32H743</span>
-                  <span class="tag">Lua</span>
-                  <span class="tag">MuJoCo</span>
-                  <span class="tag">SITL</span>
-                  <span class="tag">Python</span>
-                </div>
-                <div class="project-card__links">
-                  <a href="publications/flightmight.html" class="btn btn--small btn--glass" data-card-detail aria-label="Read the flightMight research summary">Overview</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
-    </section>
-
-    <!-- Open Source Contributions Section -->
-    <section class="section section--light" id="opensource">
-      <div class="section__container">
-        <h2 class="section__title">FOSS Contributions</h2>
-        <div class="section__content">
-          <div class="oss-list">
-            <article class="oss-item">
-              <a class="oss-item__repo" href="https://github.com/roboflow/rf-detr" target="_blank" rel="noopener" aria-label="Open the roboflow/rf-detr repository on GitHub">
-                <svg class="oss-item__repo-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-                <span>roboflow/rf-detr</span>
-              </a>
-              <p class="oss-item__summary">Enabled strict <code>mypy</code> type checking across core modules and fixed a model-context bug that reinitialized the detection head against cleared weights, in this real-time detection transformer library.</p>
-              <ul class="oss-item__prs">
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/roboflow/rf-detr/pull/1270" target="_blank" rel="noopener" aria-label="roboflow/rf-detr pull request 1270, merged">#1270<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/roboflow/rf-detr/pull/1273" target="_blank" rel="noopener" aria-label="roboflow/rf-detr pull request 1273, merged">#1273<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/roboflow/rf-detr/pull/1283" target="_blank" rel="noopener" aria-label="roboflow/rf-detr pull request 1283, merged">#1283<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/roboflow/rf-detr/pull/1288" target="_blank" rel="noopener" aria-label="roboflow/rf-detr pull request 1288, merged">#1288<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/roboflow/rf-detr/pull/1299" target="_blank" rel="noopener" aria-label="roboflow/rf-detr pull request 1299, merged">#1299<span class="oss-pr__state">Merged</span></a></li>
-              </ul>
-            </article>
-
-            <article class="oss-item">
-              <a class="oss-item__repo" href="https://github.com/roboflow/supervision" target="_blank" rel="noopener" aria-label="Open the roboflow/supervision repository on GitHub">
-                <svg class="oss-item__repo-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-                <span>roboflow/supervision</span>
-              </a>
-              <p class="oss-item__summary">Fixed the pure-NumPy OpenCV fallback so thick annotation borders match OpenCV exactly, correcting every box drawn at the default thickness, in this computer vision utility library.</p>
-              <ul class="oss-item__prs">
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/roboflow/supervision/pull/2675" target="_blank" rel="noopener" aria-label="roboflow/supervision pull request 2675, merged">#2675<span class="oss-pr__state">Merged</span></a></li>
-              </ul>
-            </article>
-
-            <article class="oss-item">
-              <a class="oss-item__repo" href="https://github.com/kornia/kornia" target="_blank" rel="noopener" aria-label="Open the kornia/kornia repository on GitHub">
-                <svg class="oss-item__repo-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-                <span>kornia/kornia</span>
-              </a>
-              <p class="oss-item__summary">Added pose error metrics and AUC scoring to <code>kornia.metrics</code>, carrying a stalled contributor branch to completion and fixing silent-broadcast, threshold-truncation and NaN-propagation defects that produced out-of-range AUC values, in this differentiable computer vision library. Also replaced the keypoint API's bare <code>NotImplementedError</code> raises with messages naming the unsupported path and the supported alternative.</p>
-              <ul class="oss-item__prs">
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/kornia/kornia/pull/3889" target="_blank" rel="noopener" aria-label="kornia/kornia pull request 3889, merged">#3889<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/kornia/kornia/pull/5122" target="_blank" rel="noopener" aria-label="kornia/kornia pull request 5122, merged">#5122<span class="oss-pr__state">Merged</span></a></li>
-              </ul>
-            </article>
-
-            <article class="oss-item">
-              <a class="oss-item__repo" href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener" aria-label="Open the deepset-ai/haystack repository on GitHub">
-                <svg class="oss-item__repo-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-                <span>deepset-ai/haystack</span>
-              </a>
-              <p class="oss-item__summary">Extended <code>mypy</code> checking from the library into the test suite across component directories, fixing list-invariance and protocol-narrowing failures, in this LLM orchestration framework.</p>
-              <ul class="oss-item__prs">
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/deepset-ai/haystack/pull/12318" target="_blank" rel="noopener" aria-label="deepset-ai/haystack pull request 12318, merged">#12318<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/deepset-ai/haystack/pull/12333" target="_blank" rel="noopener" aria-label="deepset-ai/haystack pull request 12333, merged">#12333<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/deepset-ai/haystack/pull/12319" target="_blank" rel="noopener" aria-label="deepset-ai/haystack pull request 12319, merged">#12319<span class="oss-pr__state">Merged</span></a></li>
-                <li><a class="oss-pr oss-pr--merged" href="https://github.com/deepset-ai/haystack/pull/12354" target="_blank" rel="noopener" aria-label="deepset-ai/haystack pull request 12354, merged">#12354<span class="oss-pr__state">Merged</span></a></li>
-              </ul>
-            </article>
-
-            <article class="oss-item">
-              <a class="oss-item__repo" href="https://github.com/apache/airflow" target="_blank" rel="noopener" aria-label="Open the apache/airflow repository on GitHub">
-                <svg class="oss-item__repo-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-                <span>apache/airflow</span>
-              </a>
-              <p class="oss-item__summary">Fixed the Amazon provider's <code>GCSToS3Operator</code> so <code>match_glob</code> filtering is validated after Jinja template rendering.</p>
-              <ul class="oss-item__prs">
-                <li><a class="oss-pr oss-pr--open" href="https://github.com/apache/airflow/pull/70723" target="_blank" rel="noopener" aria-label="apache/airflow pull request 70723, open">#70723<span class="oss-pr__state">Open</span></a></li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research & Publications Section -->
-    <section class="section section--light" id="research">
-      <div class="section__container">
-        <h2 class="section__title">Research &amp; Publications</h2>
-        <div class="section__content">
-          <div class="research-list">
-            <article class="research-item card card--glass">
-              <span class="research-item__status research-item__status--review">Under Review</span>
-              <h3 class="research-item__title">Artificial Dexterity: A Unified Survey of Robotic Hand Architectures, Multimodal Perception and Embodied AI</h3>
-              <p class="research-item__authors"><strong>A. I. Munna</strong>, S. Pramanik, M. A. Qayum and M. Sajjad</p>
-              <p class="research-item__venue"><em>IEEE Robotics and Automation Magazine (RAM)</em>, 2026.</p>
-            </article>
-
-            <article class="research-item card card--glass">
-              <span class="research-item__status research-item__status--published">Published</span>
-              <h3 class="research-item__title">Edge-Native Autonomous Manipulation: A Hybrid Imitation-Reinforcement Learning Framework on Constrained Hardware</h3>
-              <p class="research-item__authors"><strong>A. I. Munna</strong>, G. M. Chishti, M. M. Saigal and S. Pramanik</p>
-              <p class="research-item__venue"><em>IEEE 4th International Conference on Artificial Intelligence, Blockchain and Internet of Things</em>, 2026.</p>
-              <a class="research-item__link" href="https://ieeexplore.ieee.org/document/11771294/" target="_blank" rel="noopener" aria-label="Open IEEE Xplore link for Edge-Native Autonomous Manipulation publication">Link</a>
-            </article>
-
-            <article class="research-item card card--glass">
-              <span class="research-item__status research-item__status--published">Published</span>
-              <h3 class="research-item__title">Bone Fracture Detection Using Vision Transformers: A Comparative Analysis of the Pooling-based Vision Transformer (PiT) and the Causal Transformer (CaFormer) Models</h3>
-              <p class="research-item__authors"><strong>A. I. Munna</strong>, M. I. Khalil, A. Munna, A. Halder, S. Pramanik and A. F. H. Dhrubo</p>
-              <p class="research-item__venue"><em>2nd IEEE Conference on Secure and Trustworthy Cyberinfrastructure for IoT and Microelectronics (SaTC)</em>, 2026.</p>
-              <a class="research-item__link" href="https://ieeexplore.ieee.org/document/11542322/" target="_blank" rel="noopener" aria-label="Open IEEE Xplore link for Bone Fracture Detection Using Vision Transformers publication">Link</a>
-            </article>
-
-            <article class="research-item card card--glass">
-              <span class="research-item__status research-item__status--published">Published</span>
-              <h3 class="research-item__title">Feature Engineering and Ensemble Classifiers for Robust Cardiovascular Disease Detection</h3>
-              <p class="research-item__authors">R. R. Antu, <strong>A. I. Munna</strong>, M. I. Khalil, S. M. Abyad, S. Pramanik and A. F. H. Dhrubo</p>
-              <p class="research-item__venue"><em>5th International Conference on Sentiment Analysis and Deep Learning (ICSADL)</em>, 2026.</p>
-              <a class="research-item__link" href="https://ieeexplore.ieee.org/document/11451998/" target="_blank" rel="noopener" aria-label="Open IEEE Xplore link for cardiovascular disease detection publication">Link</a>
-            </article>
-
-            <article class="research-item card card--glass">
-              <span class="research-item__status research-item__status--preprint">Preprint</span>
-              <h3 class="research-item__title">Bengali MemeNet (BMN): A Multimodal Framework for Sentiment Classification of Bengali Memes</h3>
-              <p class="research-item__authors">S. Pramanik, R. R. Antu, <strong>A. I. Munna</strong>, M. I. Khalil, S. M. Abyad, N. M. Sifat, A. F. H. Dhrubo, M. A. Qayum and M. Sajjad</p>
-              <p class="research-item__venue"><em>ResearchGate preprint</em>, 2026.</p>
-              <a class="research-item__link" href="https://doi.org/10.13140/RG.2.2.15836.65921" target="_blank" rel="noopener" aria-label="Open ResearchGate preprint for Bengali Memes sentiment classification">Link</a>
-            </article>
-
-            <section class="research-thread card card--glass" aria-labelledby="works-in-progress-title">
-              <div class="research-thread__header">
-                <h3 class="research-thread__title" id="works-in-progress-title">Works in Progress</h3>
-              </div>
-              <ol class="research-thread__list">
-                <li class="research-thread__item">
-                  <span class="research-thread__node" aria-hidden="true"></span>
-                  <p class="research-thread__text">ChainAttest: Cross-Chain Verification of Privacy-Preserving ML Attestations from Permissioned to Public Blockchains</p>
-                </li>
-                <li class="research-thread__item">
-                  <span class="research-thread__node" aria-hidden="true"></span>
-                  <p class="research-thread__text">HAMP: Hardware-Aware Mixed-Precision Quantization via Sensitivity-Guided Evolutionary Search</p>
-                </li>
-              </ol>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section section--light" id="contact">
-      <canvas class="contact__rain" aria-hidden="true"></canvas>
-      <div class="section__container">
-        <div class="section__content">
-          <div class="contact-content">
-            <p class="contact-intro">Open to AI engineering roles, research collaborations and product-focused conversations. Reach out through any of the channels below.</p>
-            <div class="contact-actions">
-              <div class="contact-primary">
-                <a class="contact-icon-link contact-icon-link--email contact-card" href="mailto:atikulxmunna@gmail.com" aria-label="Send email to Atikul Islam Munna">
-                  <span class="contact-icon-link__glyph contact-icon-link__glyph--email" aria-hidden="true"></span>
-                  <span class="contact-icon-link__content">
-                    <strong class="contact-icon-link__title">atikulxmunna@gmail.com</strong>
-                    <span class="contact-icon-link__meta">Best for opportunities, collaborations and direct conversations.</span>
-                  </span>
-                </a>
-              </div>
-              <div class="contact-methods contact-methods--dock" role="group" aria-label="Social and research profiles">
-                <a class="contact-icon-link contact-icon-link--icon-only contact-card" href="https://www.linkedin.com/in/aimunna" target="_blank" rel="noopener" aria-label="Open LinkedIn profile">
-                  <span class="contact-icon-link__glyph contact-icon-link__glyph--linkedin" aria-hidden="true"></span>
-                </a>
-                <a class="contact-icon-link contact-icon-link--icon-only contact-card" href="https://scholar.google.com/citations?hl=en&user=SRi5CiEAAAAJ" target="_blank" rel="noopener" aria-label="Open Google Scholar profile">
-                  <span class="contact-icon-link__glyph contact-icon-link__glyph--scholar" aria-hidden="true"></span>
-                </a>
-                <a class="contact-icon-link contact-icon-link--icon-only contact-card" href="https://www.researchgate.net/profile/Atikul-Munna?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="Open ResearchGate profile">
-                  <span class="contact-icon-link__glyph contact-icon-link__glyph--researchgate" aria-hidden="true"></span>
-                </a>
-                <a class="contact-icon-link contact-icon-link--icon-only contact-card" href="https://github.com/atikulmunna" target="_blank" rel="noopener" aria-label="Open GitHub profile">
-                  <span class="contact-icon-link__glyph contact-icon-link__glyph--github" aria-hidden="true"></span>
-                </a>
-                <a class="contact-icon-link contact-icon-link--icon-only contact-card" href="https://discord.gg/WhGUME8YGd" target="_blank" rel="noopener" aria-label="Join Discord server">
-                  <span class="contact-icon-link__glyph contact-icon-link__glyph--discord" aria-hidden="true"></span>
-                </a>
-              </div>
-            </div>
-          </div>
-          <footer class="contact-footer" aria-label="Site footer">
-            <p class="contact-footer-text">&copy; 2026 Atikul Islam Munna. All rights reserved.</p>
-          </footer>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- JavaScript Files -->
-  <script>
-    (function () {
-      var STORAGE_KEY = 'portfolio-perf-mode';
-
-      function readStore(store) {
-        try {
-          var v = window[store] && window[store].getItem(STORAGE_KEY);
-          return v === 'lite' || v === 'full' ? v : '';
-        } catch (error) {
-          return '';
-        }
-      }
-
-      function writeStore(store, mode) {
-        try {
-          if (window[store]) window[store].setItem(STORAGE_KEY, mode);
-        } catch (error) {
-          /* storage blocked (private mode) — ignore */
-        }
-      }
-
-      function forcedProfile() {
-        try {
-          var value = (new URLSearchParams(window.location.search).get('perf') || '').toLowerCase();
-          return value === 'lite' || value === 'full' ? value : '';
-        } catch (error) {
-          return '';
-        }
-      }
-
-      function autoLite() {
-        var nav = typeof navigator !== 'undefined' ? navigator : {};
-        var memory = Number(nav.deviceMemory || 0);
-        var cores = Number(nav.hardwareConcurrency || 0);
-        var saveData = Boolean(nav.connection && nav.connection.saveData);
-        var smallViewport = typeof window.matchMedia === 'function' &&
-          window.matchMedia('(max-width: 767px)').matches;
-        var coarsePointer = typeof window.matchMedia === 'function' &&
-          window.matchMedia('(pointer: coarse)').matches;
-        var severelyLowMemory = memory > 0 && memory <= 2;
-        var confirmedConstrainedMobile = smallViewport &&
-          coarsePointer &&
-          memory > 0 &&
-          memory <= 4 &&
-          cores > 0 &&
-          cores <= 4;
-
-        return saveData || severelyLowMemory || confirmedConstrainedMobile;
-      }
-
-      // Precedence: an explicit ?perf= choice (persisted permanently) > a
-      // remembered explicit choice > a per-session cached auto decision > a
-      // fresh auto decision. Caching the auto decision per session keeps mobile
-      // reloads from flipping when the device reports different core counts.
-      var mode;
-      var forced = forcedProfile();
-      if (forced) {
-        mode = forced;
-        writeStore('localStorage', forced);
-      } else if (readStore('localStorage')) {
-        mode = readStore('localStorage');
-      } else if (readStore('sessionStorage')) {
-        mode = readStore('sessionStorage');
-      } else {
-        mode = autoLite() ? 'lite' : 'full';
-        writeStore('sessionStorage', mode);
-      }
-
-      window.__portfolioPerfMode = mode;
-      window.__portfolioIsPerfLite = function () {
-        return window.__portfolioPerfMode === 'lite' ||
-          document.documentElement.classList.contains('perf-lite');
-      };
-
-      document.documentElement.classList.toggle('perf-lite', mode === 'lite');
-    }());
-  </script>
-  <script src="js/navigation.js?v=5a80376"></script>
-  <script src="js/theme-toggle.js?v=5a80376"></script>
-  <script src="js/animations.js?v=5a80376"></script>
-  <script src="js/image-loader.js?v=5a80376"></script>
-  <script src="js/experience-toggle.js?v=5a80376"></script>
-  <script src="js/hero-contribution-grid.js?v=5a80376"></script>
-  <script src="js/hero-cube-frames.js?v=5a80376"></script>
-  <script src="js/hero-split.js?v=5a80376"></script>
-  <script src="js/hero-typing.js?v=5a80376"></script>
-  <script src="js/skills-marquee.js?v=5a80376"></script>
-  <script src="js/mobile-project-cards.js?v=5a80376"></script>
-  <script src="js/project-card-links.js?v=5a80376"></script>
-  <script src="js/project-card-tags.js?v=5a80376"></script>
-  <script src="js/project-archive-toggle.js?v=5a80376"></script>
-  <script src="js/additional-project-tabs.js?v=5a80376"></script>
-  <script src="js/contact-rain.js?v=5a80376"></script>
-  <script src="js/main.js?v=5a80376"></script>
+  <footer class="foot">
+    <p>© 2026 Atikul Islam Munna</p>
+    <a href="https://osx.aimunna.me">Mac apps nobody asked for <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>
-
-
