@@ -233,17 +233,34 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bullets { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-left: 1.1em; list-style: disc; font-size: 17px; }
 .bullets li::marker { color: var(--graphite); }
 
-/* ---------- Tools ---------- */
+/* ---------- Stack ---------- */
 
 /* A Mac-style Dock of the tools used every day: one-colour logos on app-icon
    tiles, magnified under the pointer. */
 .dock { display: flex; justify-content: center; gap: 16px; width: fit-content; margin: 64px auto 0; padding: 14px 20px 12px; border-radius: 30px; background: var(--mist); box-shadow: inset 0 0 0 .5px var(--hair); }
 .dock li { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; }
-.dock-tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 24%; background: var(--tile); color: var(--ink); box-shadow: 0 1px 2px rgb(20 24 32 / .08), 0 6px 14px -6px rgb(20 24 32 / .16); transform-origin: bottom; transition: scale .45s var(--spring), translate .45s var(--spring); }
-.dock-tile svg { width: 32px; height: 32px; fill: currentColor; }
+.dock-tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 24%; background: var(--tile); color: var(--ink); box-shadow: 0 1px 2px rgb(20 24 32 / .08), 0 6px 14px -6px rgb(20 24 32 / .16); transform-origin: bottom; transition: scale .45s var(--spring), translate .45s var(--spring), background-color .25s, color .25s; }
+.dock-tile svg { width: 32px; height: 32px; fill: currentColor; transition: opacity .25s; }
+/* Logos that only read right in their real colours (Python's two snakes,
+   Hugging Face's face, OpenCV's three rings, ONNX Runtime's pinwheel) swap to their full-colour artwork on a white tile. */
+.dock-tile { position: relative; }
+.dock-colour { position: absolute; inset: 0; width: 36px; height: 36px; margin: auto; opacity: 0; transition: opacity .25s; }
 .dock-name { font-size: 13px; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--graphite); }
+/* Under the pointer, the other tiles fill with the tool's brand colour (Simple
+   Icons), like the tool's own app icon, with a white logo, or a black one on
+   LangGraph's light blue. */
+.dock [data-tool=pytorch] { --brand: #ee4c2c; }
+.dock [data-tool=nvidia] { --brand: #76b900; }
+.dock [data-tool=langgraph] { --brand: #7fc8ff; }
+.dock [data-tool=qdrant] { --brand: #dc244c; }
+.dock [data-tool=docker] { --brand: #6172ff; }
+.dock [data-tool=typescript] { --brand: #3178c6; }
+.dock [data-tool=langgraph] { --brand-ink: #000; }
 @media (hover: hover) {
-  .dock li:hover .dock-tile { scale: 1.2; translate: 0 -8px; }
+  .dock li:hover .dock-tile { scale: 1.2; translate: 0 -8px; background: var(--brand, var(--tile)); color: var(--brand-ink, #fff); }
+  .dock li:hover:has(.dock-colour) .dock-tile { background: #fff; }
+  .dock li:hover .dock-colour { opacity: 1; }
+  .dock li:hover:has(.dock-colour) svg { opacity: 0; }
   .dock li:has(+ li:hover) .dock-tile, .dock li:hover + li .dock-tile { scale: 1.08; translate: 0 -3px; }
 }
 
@@ -252,7 +269,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stack-group { break-inside: avoid; padding-bottom: 32px; }
 .stack-group h3 { margin-bottom: 12px; font-size: 15px; font-weight: 500; color: var(--graphite); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips li { padding: 4px 12px; border-radius: 99px; background: var(--mist); font-size: 15px; }
+/* The original site's shape-shifting pills: each chip is a slightly lopsided
+   leaf, and under the pointer its corners swap into the opposite shape. */
+.chips li { padding: 4px 12px; border-radius: 30px 18px 30px 18px; background: var(--mist); font-size: 15px; transition: border-radius .5s var(--spring), background-color .2s; }
+.chips li:nth-child(3n + 2) { border-radius: 24px; }
+.chips li:nth-child(3n) { border-radius: 18px 30px 18px 30px; }
+@media (hover: hover) {
+  .chips li:hover { background: var(--mist-deep); border-radius: 18px 30px 18px 30px; }
+  .chips li:nth-child(3n + 2):hover { border-radius: 16px 32px 16px 32px; }
+  .chips li:nth-child(3n):hover { border-radius: 30px 18px 30px 18px; }
+}
 
 /* Label and value rows, used for a project's details on its README page. */
 .rows { font-size: 17px; border-bottom: 1px solid var(--hair); }
@@ -332,16 +358,18 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 .profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: clamp(96px, 12vw, 160px) var(--edge) 40px; font-size: 16px; color: var(--graphite); }
 
-/* The link to the Mac apps site: its letters in a slowly moving rainbow of
-   Apple's system colours. The light theme uses Apple's deeper, high-contrast set
-   so every letter stays readable on white; browsers that cannot clip a
-   background to text keep the plain colour. */
-.rainbow { --r1: #d70015; --r2: #c93400; --r3: #b25000; --r4: #248a3d; --r5: #0071a4; --r6: #0040dd; --r7: #3634a3; --r8: #8944ab; --r9: #d30f45; font-weight: 500; color: var(--ink); text-decoration: none; }
-:root[data-theme=dark] .rainbow { --r1: #ff453a; --r2: #ff9f0a; --r3: #ffd60a; --r4: #30d158; --r5: #64d2ff; --r6: #0a84ff; --r7: #7d7aff; --r8: #bf5af2; --r9: #ff375f; }
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .rainbow { background: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r6), var(--r7), var(--r8), var(--r9), var(--r1)) 0 0 / 200% 100% repeat-x; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rainbow 6s linear infinite; }
-}
-@keyframes rainbow { to { background-position: 200% 0; } }
+/* The link to the Mac apps site: its letters in a slowly flowing gradient of
+   Apple Intelligence hues. The gradient is a layer twice the period wide that
+   slides one period with a transform, so it moves on the GPU in sub-pixel steps
+   instead of repainting and snapping to whole pixels. A blend mode shows it only
+   through the letters: lighten over black text on the light page, darken over
+   white text on the dark page; either way the page colour itself is untouched. Colours blend in OKLCH so the in-between shades
+   stay vivid; the light theme uses deeper hues so every letter stays readable. */
+.rainbow { --r1: #c93400; --r2: #d30f45; --r3: #8944ab; --r4: #4b44d6; --r5: #0067c0; position: relative; isolation: isolate; overflow: hidden; background: var(--paper); color: #000; font-weight: 500; text-decoration: none; }
+:root[data-theme=dark] .rainbow { --r1: #ffa257; --r2: #ff6778; --r3: #bc82f3; --r4: #8d9fff; --r5: #64d2ff; color: #fff; }
+.rainbow::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; background: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1)); background: linear-gradient(90deg in oklch, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1)); mix-blend-mode: lighten; pointer-events: none; animation: rainbow 10s linear infinite; }
+:root[data-theme=dark] .rainbow::after { mix-blend-mode: darken; }
+@keyframes rainbow { to { transform: translateX(-50%); } }
 
 /* ---------- README pages (project.html) ---------- */
 

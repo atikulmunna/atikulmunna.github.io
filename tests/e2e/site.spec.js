@@ -3,8 +3,8 @@ const { test, expect } = require('@playwright/test');
 test.describe('Cross-browser portfolio smoke', () => {
   test('the home page loads every section', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('computer vision');
-    for (const id of ['top', 'experience', 'tools', 'projects', 'opensource', 'research', 'contact']) {
+    await expect(page.locator('h1')).toContainText('Models that see');
+    for (const id of ['top', 'experience', 'stack', 'projects', 'opensource', 'research', 'contact']) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
     await expect(page.locator('.notch')).toBeVisible();

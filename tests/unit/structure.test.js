@@ -16,7 +16,7 @@ const detailsSlugs = [...doc.querySelectorAll('a[href^="project.html?repo="]')]
 describe('Home page structure', () => {
   test('sections come in the agreed order', () => {
     const ids = [...doc.querySelectorAll('main > section')].map((s) => s.id);
-    expect(ids).toEqual(['top', 'experience', 'tools', 'projects', 'opensource', 'research', 'contact']);
+    expect(ids).toEqual(['top', 'experience', 'stack', 'projects', 'opensource', 'research', 'contact']);
   });
 
   test('has one h1 and never skips a heading level', () => {
@@ -58,7 +58,7 @@ describe('Home page structure', () => {
   });
 });
 
-describe('Tools', () => {
+describe('Stack', () => {
   const dock = [...doc.querySelectorAll('.dock li')];
 
   test('every Dock logo points at a symbol in the logo sprite, and has a name', () => {
@@ -69,6 +69,17 @@ describe('Tools', () => {
       expect(file).toBe('assets/icons/tools.svg');
       expect(sprite).toContain(`<symbol id="${id}"`);
       expect(li.querySelector('.dock-name').textContent.trim()).not.toBe('');
+    });
+  });
+
+  test('every Dock tool lights up on hover: its full-colour logo, or its brand colour', () => {
+    const css = read('css/style.css');
+    dock.forEach((li) => {
+      const tool = li.dataset.tool;
+      expect(tool).toBe(li.querySelector('use').getAttribute('href').split('#')[1]);
+      const colour = li.querySelector('.dock-colour');
+      if (colour) expect(fs.existsSync(path.join(ROOT, colour.getAttribute('src')))).toBe(true);
+      else expect(css).toMatch(new RegExp(`\\.dock \\[data-tool=${tool}\\] \\{ --brand: #[0-9a-f]{6}; \\}`));
     });
   });
 
