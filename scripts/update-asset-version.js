@@ -10,11 +10,11 @@ function resolveVersion() {
   }
 }
 
-// index.html plus the static publication pages, which reference assets one
-// directory up (../css/, ../js/).
+// index.html, the Details page (project.html), and the static publication
+// pages, which reference assets one directory up (../css/, ../js/).
 function versionedPages() {
   const root = path.join(__dirname, '..');
-  const pages = [path.join(root, 'index.html')];
+  const pages = ['index.html', 'project.html'].map((name) => path.join(root, name));
   const publications = path.join(root, 'publications');
   if (fs.existsSync(publications)) {
     fs.readdirSync(publications)
