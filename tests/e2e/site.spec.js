@@ -10,6 +10,29 @@ test.describe('Cross-browser portfolio smoke', () => {
     await expect(page.locator('.notch')).toBeVisible();
   });
 
+  test('the headline keeps its two sentences on two lines, from small phones to wide screens', async ({ page }) => {
+    for (const width of [320, 390, 1288, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      const lines = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const h1 = document.querySelector('h1');
+        const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+        const byTop = new Map();
+        while (walk.nextNode()) {
+          const node = walk.currentNode;
+          if (node.parentElement.closest('svg') || !node.data.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const top = Math.round(range.getClientRects()[0].top);
+          byTop.set(top, (byTop.get(top) || '') + node.data);
+        }
+        return [...byTop.keys()].sort((a, b) => a - b).map((top) => byTop.get(top).replace(/\s+/g, ' ').trim());
+      });
+      expect(lines, `at ${width}px`).toEqual(['Models that see.', 'Agents that behave.']);
+    }
+  });
+
   test('the notch opens and its links take you to a section', async ({ page }) => {
     await page.goto('/');
     const notch = page.locator('.notch');

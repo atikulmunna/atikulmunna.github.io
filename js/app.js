@@ -19,9 +19,14 @@ if (themeButton) {
     if (themeColor) themeColor.content = dark ? '#0c0c0d' : '#fbfbfc';
   };
   apply(root.dataset.theme === 'dark');
+  // Switching crossfades the whole page between themes (a View Transition) while
+  // the icon turns, so the change feels continuous. Browsers without View
+  // Transitions, and anyone who asks for reduced motion, get the instant switch.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   themeButton.addEventListener('click', () => {
     const dark = root.dataset.theme !== 'dark';
-    apply(dark);
+    if (document.startViewTransition && !calm.matches) document.startViewTransition(() => apply(dark));
+    else apply(dark);
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* storage is off */ }
   });
 }

@@ -19,6 +19,12 @@ describe('Home page structure', () => {
     expect(ids).toEqual(['top', 'experience', 'stack', 'projects', 'opensource', 'research', 'contact']);
   });
 
+  test('the headline reads as plain words, with the blinking eyes hidden from screen readers', () => {
+    const h1 = doc.querySelector('h1');
+    expect(h1.textContent.replace(/\s+/g, ' ').trim()).toBe('Models that see. Agents that behave.');
+    expect(h1.querySelector('svg.eyes').getAttribute('aria-hidden')).toBe('true');
+  });
+
   test('has one h1 and never skips a heading level', () => {
     expect(doc.querySelectorAll('h1')).toHaveLength(1);
     let previous = 1;

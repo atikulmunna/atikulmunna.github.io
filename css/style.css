@@ -87,6 +87,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .theme-toggle:focus-visible { border-radius: 99px; }
 .theme-toggle .sun, :root[data-theme=dark] .theme-toggle .moon { display: none; }
 :root[data-theme=dark] .theme-toggle .sun { display: block; }
+/* Switching themes crossfades the page (js/app.js starts a View Transition),
+   and the icon turns: the old one spins away as the new one spins in. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; animation-timing-function: ease; }
+.theme-toggle { view-transition-name: theme-toggle; }
+::view-transition-old(theme-toggle) { animation: icon-out .5s var(--spring) both; }
+::view-transition-new(theme-toggle) { animation: icon-in .5s var(--spring) both; }
+@keyframes icon-out { to { opacity: 0; transform: rotate(-90deg) scale(.5); } }
+@keyframes icon-in { from { opacity: 0; transform: rotate(90deg) scale(.5); } }
 
 /* ---------- The notch ---------- */
 
@@ -202,8 +210,48 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 /* The photo, in the rounded-square shape of a Mac app icon, beside the intro. */
 .avatar { grid-area: art; align-self: center; justify-self: center; width: 320px; height: 320px; border-radius: 24%; object-fit: cover; filter: drop-shadow(0 18px 30px rgb(20 24 32 / .12)); }
-.hero h1 { grid-area: title; max-width: 12em; font-size: clamp(40px, 6vw, 84px); font-weight: 300; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+/* Two sentences on two lines (a <br> after "see."). On phones narrower than
+   390px the size follows the screen so the longer line, "Agents that behave."
+   (about 8.6em), still fits between the 24px edges. */
+.hero h1 { grid-area: title; max-width: 12em; font-size: min(clamp(40px, 6vw, 84px), calc((100vw - 48px) / 8.6)); font-weight: 300; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
 .hero-intro { grid-area: intro; align-self: center; }
+/* The "ee" in "see" blinks. Every 10 seconds the letters fade into a pair of
+   eyes drawn in the font's own stroke (0.052em, Gantari Light) at its x-height,
+   which open, blink, glance aside, blink again and turn back into "ee". The
+   outline keeps the letters' weight as the eyes close (non-scaling stroke). The
+   geometry comes from the font's metrics: the inline span's box runs from the
+   ascent (0.95em) to the descent (0.25em), and each e's ink is centred 0.28em
+   into its 0.515em slot. Screen readers still read "see"; with reduced motion
+   it stays text. */
+.ee { position: relative; }
+.word { white-space: nowrap; }
+/* Its own box so it can be squashed; its centre line (0.61em down the 1em box)
+   is the eyes' centre line. */
+.ee-text { display: inline-block; transform-origin: 50% .61em; }
+.eyes { position: absolute; top: 0; left: 0; width: 100%; height: 1.2em; overflow: visible; opacity: 0; fill: none; stroke: currentColor; stroke-width: .052em; stroke-linejoin: round; pointer-events: none; animation: eyes 10s linear infinite; }
+.eyes .pupil { fill: currentColor; stroke: none; animation: glance 10s cubic-bezier(.45, 0, .2, 1) infinite; }
+.eyes path { vector-effect: non-scaling-stroke; }
+.eye { transform-box: fill-box; transform-origin: center; animation: blink 10s cubic-bezier(.45, 0, .2, 1) infinite; }
+.ee-text { animation: ee-text 10s cubic-bezier(.45, 0, .2, 1) infinite; }
+/* The letters squash like closing eyelids into a line about as thick as the
+   eye outline, the eyes take over from that line and open; at the end the eyes
+   close to the line and the letters open out of it. One shape hands over to the
+   other, with no crossfade. */
+@keyframes ee-text {
+  0%, 8.5% { transform: scaleY(1); opacity: 1; }
+  12% { transform: scaleY(.1); opacity: 1; }
+  12.6%, 35% { transform: scaleY(.1); opacity: 0; }
+  35.6% { transform: scaleY(.1); opacity: 1; }
+  39.5%, 100% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes eyes { 0%, 11.6% { opacity: 0; } 12.4%, 34.8% { opacity: 1; } 35.6%, 100% { opacity: 0; } }
+@keyframes blink {
+  0%, 12% { transform: scaleY(.04); }
+  15.5%, 18%, 20.4%, 28%, 30.4%, 32% { transform: scaleY(1); }
+  19.2%, 29.2% { transform: scaleY(.04); }
+  35%, 100% { transform: scaleY(.04); }
+}
+@keyframes glance { 0%, 21%, 27.5%, 100% { transform: translateX(0); } 23%, 25.5% { transform: translateX(55px); } }
 .hero-intro p { max-width: 34em; font-size: clamp(18px, 1.5vw, 20px); color: var(--graphite); text-wrap: pretty; }
 .hero-intro p + p { margin-top: 14px; }
 /* A link in the intro is a shade darker than the text, with a faint underline
