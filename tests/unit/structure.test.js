@@ -1,0 +1,93 @@
+/**
+ * The home page's structure: what the design, the README pages and the two
+ * bots (scripts/update-github-stats.js, scripts/fetch-readmes.js) rely on.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..', '..');
+const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const html = read('index.html');
+const doc = new DOMParser().parseFromString(html, 'text/html');
+
+const detailsSlugs = [...doc.querySelectorAll('a[href^="project.html?repo="]')]
+  .map((a) => new URLSearchParams(a.getAttribute('href').split('?')[1]).get('repo'));
+
+describe('Home page structure', () => {
+  test('sections come in the agreed order', () => {
+    const ids = [...doc.querySelectorAll('main > section')].map((s) => s.id);
+    expect(ids).toEqual(['top', 'experience', 'tools', 'projects', 'opensource', 'research', 'contact']);
+  });
+
+  test('has one h1 and never skips a heading level', () => {
+    expect(doc.querySelectorAll('h1')).toHaveLength(1);
+    let previous = 1;
+    for (const heading of doc.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+      const level = Number(heading.tagName[1]);
+      expect(level - previous).toBeLessThanOrEqual(1);
+      previous = level;
+    }
+  });
+
+  test('every notch link points at a section, and every named section has a link', () => {
+    const links = [...doc.querySelectorAll('.notch-links a')].map((a) => a.getAttribute('href'));
+    links.forEach((href) => expect(doc.querySelector(href)).not.toBeNull());
+    [...doc.querySelectorAll('[data-section]')]
+      .filter((s) => s.dataset.section)
+      .forEach((s) => expect(links).toContain(`#${s.id}`));
+  });
+
+  test('loads only the new stylesheet and scripts, each with a ?v= stamp for the release step', () => {
+    const assets = [...doc.querySelectorAll('link[rel=stylesheet], script[src]')]
+      .map((el) => el.getAttribute('href') || el.getAttribute('src'));
+    expect(assets.map((a) => a.split('?')[0])).toEqual(['css/style.css', 'js/hero-cube-frames.js', 'js/app.js']);
+    assets.forEach((a) => expect(a).toMatch(/\?v=[^"]+$/));
+  });
+
+  test('has no inline styles', () => {
+    expect(doc.querySelectorAll('[style]')).toHaveLength(0);
+  });
+
+  test('every image has alt text, a size, and a file behind it', () => {
+    for (const img of doc.querySelectorAll('img')) {
+      expect(img.hasAttribute('alt')).toBe(true);
+      expect(Number(img.getAttribute('width'))).toBeGreaterThan(0);
+      expect(Number(img.getAttribute('height'))).toBeGreaterThan(0);
+      expect(fs.existsSync(path.join(ROOT, img.getAttribute('src')))).toBe(true);
+    }
+  });
+});
+
+describe('Projects', () => {
+  test('each tab controls a panel, and only the first panel shows at first', () => {
+    const tabs = [...doc.querySelectorAll('[role=tab]')];
+    expect(tabs).toHaveLength(6);
+    tabs.forEach((tab, i) => {
+      const panel = doc.getElementById(tab.getAttribute('aria-controls'));
+      expect(panel).not.toBeNull();
+      expect(panel.getAttribute('aria-labelledby')).toBe(tab.id);
+      expect(panel.hasAttribute('hidden')).toBe(i > 0);
+      expect(panel.querySelectorAll('.card').length).toBeGreaterThan(0);
+    });
+  });
+
+  test('every Details link has a saved README', () => {
+    expect(detailsSlugs.length).toBeGreaterThan(20);
+    detailsSlugs.forEach((slug) => expect(fs.existsSync(path.join(ROOT, 'assets/readmes', `${slug}.js`))).toBe(true));
+  });
+});
+
+describe('What the bots rely on', () => {
+  test('the stats bot finds a number in each GitHub stat', () => {
+    for (const key of ['repos', 'contributions', 'prs', 'stars']) {
+      const match = html.match(new RegExp(`<span[^>]*data-github-stat="${key}"[^>]*>([^<]*)</span>`));
+      expect(match).not.toBeNull();
+      expect(match[1]).toMatch(/^\d+(\.\d+)?k?$/);
+    }
+  });
+
+  test('the README fetcher sees a GitHub link for every project with a Details page', () => {
+    const repos = new Set([...html.matchAll(/github\.com\/atikulmunna\/([A-Za-z0-9._-]+)/g)].map((m) => m[1]));
+    detailsSlugs.forEach((slug) => expect(repos.has(slug)).toBe(true));
+  });
+});

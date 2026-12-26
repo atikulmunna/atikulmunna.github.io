@@ -1,0 +1,76 @@
+/**
+ * js/app.js on the home page: the project tabs, the notch, and the ASCII
+ * sphere under reduced motion.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..', '..');
+const FRAMES = ['frame one', 'frame two', 'frame three'];
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const key = (el, name) => el.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true }));
+
+beforeAll(() => {
+  const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  document.documentElement.innerHTML = page.replace(/^[\s\S]*?<html[^>]*>|<\/html>[\s\S]*$/g, '');
+  // Reduced motion is on, so the sphere should hold its first frame.
+  window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+  window.IntersectionObserver = class { observe() {} disconnect() {} };
+  window.requestAnimationFrame = () => 0;
+  window.cancelAnimationFrame = () => {};
+  window.HERO_CUBE_FRAMES = FRAMES;
+  Object.defineProperty(document, 'fonts', { value: { ready: Promise.resolve() }, configurable: true });
+  require('../../js/app.js');
+});
+
+describe('Project tabs', () => {
+  const visible = () => $$('[role=tabpanel]').filter((p) => !p.hidden).map((p) => p.id);
+
+  test('start on the first area', () => {
+    expect(visible()).toEqual(['panel-llm-agents']);
+    expect($('#tab-llm-agents').getAttribute('aria-selected')).toBe('true');
+  });
+
+  test('a click shows that area and hides the rest', () => {
+    $('#tab-research').click();
+    expect(visible()).toEqual(['panel-research']);
+    expect($('#tab-research').getAttribute('aria-selected')).toBe('true');
+    expect($('#tab-llm-agents').getAttribute('aria-selected')).toBe('false');
+  });
+
+  test('arrow keys move between areas and wrap around', () => {
+    $('#tab-research').focus();
+    key($('#tab-research'), 'ArrowRight');
+    expect(visible()).toEqual(['panel-llm-agents']);
+    key($('#tab-llm-agents'), 'ArrowLeft');
+    expect(visible()).toEqual(['panel-research']);
+  });
+});
+
+describe('The notch', () => {
+  const view = () => $('.notch').dataset.view;
+
+  test('opens from its face and closes with Escape', () => {
+    $('.notch-face').click();
+    expect(view()).toBe('list');
+    expect($('.notch-face').getAttribute('aria-expanded')).toBe('true');
+    key(document, 'Escape');
+    expect(view()).toBe('closed');
+  });
+
+  test('closes from its Close button and when a section link is used', () => {
+    $('.notch-face').click();
+    $('.notch-close').click();
+    expect(view()).toBe('closed');
+    $('.notch-face').click();
+    $('.notch-links a[href="#research"]').click();
+    expect(view()).toBe('closed');
+  });
+});
+
+describe('The ASCII sphere', () => {
+  test('holds the first frame when reduced motion is on', () => {
+    expect($('.ascii').textContent).toBe(FRAMES[0]);
+  });
+});

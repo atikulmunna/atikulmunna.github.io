@@ -1,0 +1,56 @@
+/**
+ * The README page shell (project.html) and the three publication pages.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..', '..');
+const parse = (file) => new DOMParser().parseFromString(fs.readFileSync(path.join(ROOT, file), 'utf8'), 'text/html');
+const assetsOf = (doc) => [...doc.querySelectorAll('link[rel=stylesheet], script[src]')]
+  .map((el) => el.getAttribute('href') || el.getAttribute('src'));
+
+describe('README page (project.html)', () => {
+  const doc = parse('project.html');
+
+  test('loads the new stylesheet and both scripts', () => {
+    expect(assetsOf(doc).map((a) => a.split('?')[0])).toEqual(['css/style.css', 'js/app.js', 'js/readme.js']);
+  });
+
+  test('has the places js/readme.js fills in', () => {
+    for (const hook of ['data-title', 'data-tagline', 'data-details', 'data-figure', 'data-toc', 'data-toc-list', 'data-readme', 'data-notch-links']) {
+      expect(doc.querySelector(`[${hook}]`)).not.toBeNull();
+    }
+  });
+
+  test('its notch waits for the README before setting up', () => {
+    expect(doc.querySelector('.notch').hasAttribute('data-later')).toBe(true);
+  });
+});
+
+describe.each(['chainattest', 'flightmight', 'resqswarm'])('Publication page: %s', (name) => {
+  const doc = parse(`publications/${name}.html`);
+
+  test('loads the new stylesheet and script from one folder up, with ?v= stamps', () => {
+    const assets = assetsOf(doc);
+    expect(assets.map((a) => a.split('?')[0])).toEqual(['../css/style.css', '../js/app.js']);
+    assets.forEach((a) => expect(a).toMatch(/\?v=/));
+  });
+
+  test('has one h1, its sections, and links back to the projects', () => {
+    expect(doc.querySelectorAll('h1')).toHaveLength(1);
+    expect(doc.querySelectorAll('article.md > section[data-section]').length).toBeGreaterThanOrEqual(3);
+    expect(doc.querySelector('a[href="../index.html#projects"]')).not.toBeNull();
+  });
+
+  test('the notch and the contents list both link to every section', () => {
+    const ids = [...doc.querySelectorAll('article.md > section')].map((s) => `#${s.id}`);
+    const notch = [...doc.querySelectorAll('.notch-links a')].map((a) => a.getAttribute('href'));
+    const toc = [...doc.querySelectorAll('.toc a')].map((a) => a.getAttribute('href'));
+    expect(notch).toEqual(ids);
+    expect(toc).toEqual(ids);
+  });
+
+  test('has no inline styles', () => {
+    expect(doc.querySelectorAll('[style]')).toHaveLength(0);
+  });
+});
