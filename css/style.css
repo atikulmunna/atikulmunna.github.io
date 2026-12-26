@@ -169,26 +169,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Hero ---------- */
 
-.hero { position: relative; z-index: 0; padding: clamp(80px, 11vw, 160px) var(--edge) 0; }
-.hero h1 { max-width: 11em; font-size: clamp(46px, 8.2vw, 108px); font-weight: 300; line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
-.hero-intro { margin-top: clamp(20px, 2.4vw, 30px); }
-.hero-intro p { max-width: 32em; font-size: clamp(18px, 1.6vw, 21px); color: var(--graphite); text-wrap: pretty; }
-.hero-intro p + p { margin-top: 16px; }
-.hero .actions { margin-top: 32px; }
-.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 16px; font-weight: 500; color: var(--graphite); }
+/* The hero fills the first screen with its content centred: the headline across
+   the top, the intro beside the ASCII sphere, the buttons beside the stats. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title title" "intro art" "actions stats";
+  align-content: center;
+  gap: 28px 64px;
+  min-height: calc(100vh - 32px);
+  min-height: calc(100svh - 32px);
+  padding: 56px var(--edge);
+}
+.hero h1 { grid-area: title; max-width: 12em; font-size: clamp(40px, 6vw, 84px); font-weight: 300; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.hero-intro { grid-area: intro; align-self: center; }
+.hero-intro p { max-width: 34em; font-size: clamp(18px, 1.5vw, 20px); color: var(--graphite); text-wrap: pretty; }
+.hero-intro p + p { margin-top: 14px; }
+.hero .actions { grid-area: actions; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; justify-self: center; gap: 8px 22px; grid-area: stats; font-size: 16px; font-weight: 500; color: var(--graphite); }
 .stats li { display: inline-flex; align-items: center; gap: 7px; }
 .stats svg { flex: none; }
 
 /* The original site's ASCII sphere, faded at the edges so its frame never shows. */
 .ascii {
-  position: absolute;
-  z-index: -1;
-  top: clamp(260px, 24vw, 336px);
-  right: var(--edge);
-  width: 360px;
-  height: 360px;
+  grid-area: art;
+  align-self: center;
+  width: 300px;
+  height: 300px;
   overflow: hidden;
-  font: 12px/12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 10px/10px ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: .4em;
   white-space: pre;
   color: var(--graphite);
@@ -200,13 +209,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Experience ---------- */
 
-.role { padding: 24px 0 36px; border-top: 1px solid var(--hair); }
-.role:last-child { padding-bottom: 8px; }
+/* One block per organisation, its logo before the name, and its roles joined
+   by a thin line, newest first. */
+.org { padding: 24px 0 40px; border-top: 1px solid var(--hair); }
+.org:last-child { padding-bottom: 8px; }
+.org-head { display: flex; align-items: center; gap: 16px; }
+.org-logo { flex: none; width: 44px; height: 44px; padding: 5px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--hair); object-fit: contain; }
+.org h3 { font-size: 22px; font-weight: 500; letter-spacing: -.015em; line-height: 1.3; }
+.org-meta { margin-top: 2px; font-size: 16px; color: var(--graphite); }
+.org-roles { display: flex; flex-direction: column; gap: 28px; margin: 16px 0 0 21px; padding: 4px 0 4px 38px; border-left: 1px solid var(--hair); }
 .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
-.role h3 { font-size: 22px; font-weight: 500; letter-spacing: -.015em; line-height: 1.3; }
+.role h4 { font-size: 19px; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; }
 .role-when { font-size: 16px; color: var(--graphite); }
-.role-where { margin-top: 4px; font-size: 17px; color: var(--graphite); }
-.bullets { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-left: 1.1em; list-style: disc; font-size: 17px; }
+.bullets { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-left: 1.1em; list-style: disc; font-size: 17px; }
 .bullets li::marker { color: var(--graphite); }
 
 /* ---------- Tools ---------- */
@@ -347,10 +362,9 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1180px) {
-  /* The sphere moves from beside the intro to under the buttons, above the stats. */
-  .hero { display: flex; flex-direction: column; }
-  .ascii { position: static; order: 1; align-self: center; margin-top: 48px; }
-  .stats { order: 2; justify-content: center; margin-top: 28px; }
+  /* One column: the sphere moves under the buttons, with the stats under it. */
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "intro" "actions" "art" "stats"; min-height: 0; padding: clamp(80px, 11vw, 120px) var(--edge) 0; }
+  .ascii { justify-self: center; margin-top: 20px; }
 }
 @media (max-width: 820px) {
   .split, .head, .feat { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -368,6 +382,7 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
   .face-icon { display: block; }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .rows > div, .readme-head .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .org-roles { padding-left: 22px; }
   .ascii { width: 270px; height: 270px; font-size: 9px; line-height: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
