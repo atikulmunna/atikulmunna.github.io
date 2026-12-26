@@ -9,6 +9,22 @@ const parse = (file) => new DOMParser().parseFromString(fs.readFileSync(path.joi
 const assetsOf = (doc) => [...doc.querySelectorAll('link[rel=stylesheet], script[src]')]
   .map((el) => el.getAttribute('href') || el.getAttribute('src'));
 
+describe.each(['index.html', 'project.html', 'publications/chainattest.html', 'publications/flightmight.html', 'publications/resqswarm.html'])('Theme switch: %s', (file) => {
+  const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const doc = parse(file);
+
+  test('has the switch in the top bar', () => {
+    const button = doc.querySelector('.bar .theme-toggle');
+    expect(button).not.toBeNull();
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  test('applies a saved dark choice in <head>, before the page paints', () => {
+    const head = source.slice(0, source.indexOf('</head>'));
+    expect(head).toMatch(/localStorage\.getItem\('theme'\)==='dark'/);
+  });
+});
+
 describe('README page (project.html)', () => {
   const doc = parse('project.html');
 

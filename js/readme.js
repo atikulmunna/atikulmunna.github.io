@@ -165,6 +165,10 @@
       // Diagrams that set their own theme or colours keep them. Each is drawn at
       // its full size; a wide one scrolls sideways rather than shrinking to fit.
       const full = { useMaxWidth: false };
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const colours = dark
+        ? { primaryColor: '#1b1c1f', primaryBorderColor: '#4a4d52', primaryTextColor: '#f4f4f6', secondaryColor: '#26282c', tertiaryColor: '#141416', lineColor: '#a3a7ae', clusterBkg: '#141416', clusterBorder: '#3a3d42' }
+        : { primaryColor: '#fbfbfc', primaryBorderColor: '#b9bdc4', primaryTextColor: '#000000', secondaryColor: '#e4e6ea', tertiaryColor: '#f6f6f8', lineColor: '#5a5f66', clusterBkg: '#f6f6f8', clusterBorder: '#d4d7dc' };
       window.mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
@@ -175,18 +179,7 @@
         er: full,
         gantt: full,
         theme: 'base',
-        themeVariables: {
-          fontFamily: 'Gantari, system-ui, sans-serif',
-          fontSize: '15px',
-          primaryColor: '#fbfbfc',
-          primaryBorderColor: '#b9bdc4',
-          primaryTextColor: '#000000',
-          secondaryColor: '#e4e6ea',
-          tertiaryColor: '#f6f6f8',
-          lineColor: '#5a5f66',
-          clusterBkg: '#f6f6f8',
-          clusterBorder: '#d4d7dc',
-        },
+        themeVariables: { fontFamily: 'Gantari, system-ui, sans-serif', fontSize: '15px', ...colours },
       });
       return window.mermaid.run({ nodes });
     }).catch(() => { /* The source stays visible as code. */ });

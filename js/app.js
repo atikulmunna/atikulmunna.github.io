@@ -6,6 +6,28 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+/* ---------- Theme ---------- */
+
+// Light is the default. The switch remembers a choice in this browser only; a
+// line in each page's <head> applies it before the page paints.
+const themeButton = $('.theme-toggle');
+if (themeButton) {
+  const root = document.documentElement;
+  const themeColor = $('meta[name="theme-color"]');
+  const apply = (dark) => {
+    if (dark) root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    themeButton.setAttribute('aria-pressed', String(dark));
+    if (themeColor) themeColor.content = dark ? '#0c0c0d' : '#fbfbfc';
+  };
+  apply(root.dataset.theme === 'dark');
+  themeButton.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    apply(dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* storage is off */ }
+  });
+}
+
 /* ---------- The notch ---------- */
 
 // Sets up the notch from what the page holds now: its links, and the

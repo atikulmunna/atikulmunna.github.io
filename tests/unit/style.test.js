@@ -6,10 +6,11 @@ const fs = require('fs');
 const path = require('path');
 
 const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'style.css'), 'utf8');
-const rootBlock = css.match(/:root\s*{([^}]*)}/)[1];
-const token = (name) => {
-  const match = rootBlock.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{3,6})`, 'i'));
-  if (!match) throw new Error(`--${name} is not set in :root`);
+const lightBlock = css.match(/:root\s*{([^}]*)}/)[1];
+const darkBlock = css.match(/:root\[data-theme=dark\]\s*{([^}]*)}/)[1];
+const tokenIn = (block, name) => {
+  const match = block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{3,6})`, 'i'));
+  if (!match) throw new Error(`--${name} is not set`);
   return match[1];
 };
 
@@ -26,7 +27,9 @@ const contrast = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-describe('Colour', () => {
+describe.each([['light', lightBlock], ['dark', darkBlock]])('Colour, %s theme', (name, block) => {
+  const token = (t) => tokenIn(block, t);
+
   test('body text on the page background passes WCAG AAA', () => {
     expect(contrast(token('ink'), token('paper'))).toBeGreaterThanOrEqual(7);
   });

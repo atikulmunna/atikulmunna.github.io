@@ -69,6 +69,22 @@ describe('The notch', () => {
   });
 });
 
+describe('The theme switch', () => {
+  test('starts light, switches to dark and back, and remembers the choice', () => {
+    const root = document.documentElement;
+    const button = $('.theme-toggle');
+    expect(root.dataset.theme).toBeUndefined();
+    button.click();
+    expect(root.dataset.theme).toBe('dark');
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(localStorage.getItem('theme')).toBe('dark');
+    expect($('meta[name="theme-color"]').getAttribute('content')).toBe('#0c0c0d');
+    button.click();
+    expect(root.dataset.theme).toBeUndefined();
+    expect(localStorage.getItem('theme')).toBe('light');
+  });
+});
+
 describe('The ASCII sphere', () => {
   test('holds the first frame when reduced motion is on', () => {
     expect($('.ascii').textContent).toBe(FRAMES[0]);
