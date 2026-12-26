@@ -16,6 +16,8 @@ test.describe('Cross-browser portfolio smoke', () => {
       await page.goto('/');
       const lines = await page.evaluate(async () => {
         await document.fonts.ready;
+        // Stop the blinking eyes first: mid-squash, the "ee" box reports a moved position.
+        document.getAnimations().forEach((animation) => animation.cancel());
         const h1 = document.querySelector('h1');
         const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
         const byTop = new Map();
