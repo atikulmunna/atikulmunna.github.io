@@ -57,7 +57,10 @@ h1, h2, h3, h4, p, ul, dl, dd, figure, pre { margin: 0; }
 ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
-a:hover { text-decoration-color: currentColor; }
+/* Hover effects only on devices that truly hover (mouse, trackpad): on a
+   touchscreen the last thing tapped keeps :hover, which left things such as
+   the back-to-top rocket still lit after a launch. */
+@media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 
@@ -77,13 +80,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-weight: 500;
 }
 .bar a { padding: 5px 0; text-decoration: none; }
-.bar a:hover { text-decoration: underline; }
+@media (hover: hover) { .bar a:hover { text-decoration: underline; } }
 .bar-links { display: flex; align-items: center; gap: 20px; }
 
 /* Light by default; the switch is added by js/app.js and remembered per browser. */
 .theme-toggle { display: none; place-items: center; width: 32px; height: 32px; margin-right: -8px; border-radius: 99px; }
 .js .theme-toggle { display: grid; }
-.theme-toggle:hover { background: var(--mist); }
+@media (hover: hover) { .theme-toggle:hover { background: var(--mist); } }
 .theme-toggle:focus-visible { border-radius: 99px; }
 .theme-toggle .sun, :root[data-theme=dark] .theme-toggle .moon { display: none; }
 :root[data-theme=dark] .theme-toggle .sun { display: block; }
@@ -185,12 +188,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .notch:not([data-view=closed]) .notch-face { opacity: 0; pointer-events: none; }
 .notch-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
 .notch-links a { display: block; padding: 9px 12px; border-radius: 12px; font-size: 16px; font-weight: 500; line-height: 22px; text-decoration: none; }
-.notch-links a:hover, .notch-links a.here { background: rgb(255 255 255 / .1); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 .5px rgb(255 255 255 / .06); }
+.notch-links a.here { background: rgb(255 255 255 / .1); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 .5px rgb(255 255 255 / .06); }
+@media (hover: hover) { .notch-links a:hover { background: rgb(255 255 255 / .1); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), inset 0 0 0 .5px rgb(255 255 255 / .06); } }
 .notch-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 4px 2px; border-top: 1px solid rgb(255 255 255 / .12); }
 .notch-close { padding: 5px 14px; border-radius: 99px; background: rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 0 0 .5px rgb(255 255 255 / .08); font-size: 15px; font-weight: 500; line-height: 1.4; }
-.notch-close:hover { background: rgb(255 255 255 / .22); }
+@media (hover: hover) { .notch-close:hover { background: rgb(255 255 255 / .22); } }
 .notch-cta { padding: 5px 16px; border-radius: 99px; background: #fff; box-shadow: inset 0 -1px 0 rgb(0 0 0 / .1), 0 4px 12px -6px rgb(0 0 0 / .45); color: #000; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; }
-.notch-cta:hover { background: #d9dbe0; }
+@media (hover: hover) { .notch-cta:hover { background: #d9dbe0; } }
 .notch-close:focus-visible, .notch-cta:focus-visible { border-radius: 99px; }
 .notch-readme .face-icon { display: block; }
 
@@ -205,9 +209,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .to-top-ship { display: block; width: 32px; height: 43px; animation: hover-float 3.2s ease-in-out infinite; }
 .to-top svg, .rocket svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .to-top svg { filter: drop-shadow(0 6px 6px rgb(20 24 32 / .14)); transition: translate .45s var(--spring); }
-.to-top:hover svg, .to-top:focus-visible svg { translate: 0 -3px; }
+.to-top:focus-visible svg { translate: 0 -3px; }
+@media (hover: hover) { .to-top:hover svg { translate: 0 -3px; } }
 .to-top .flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.3); transition: opacity .2s, transform .3s var(--spring); }
-.to-top:hover .flame, .to-top:focus-visible .flame { opacity: 1; transform: none; }
+.to-top:focus-visible .flame { opacity: 1; transform: none; }
+@media (hover: hover) { .to-top:hover .flame { opacity: 1; transform: none; } }
 @keyframes hover-float { 50% { transform: translateY(-3px); } }
 /* The launched rocket, the same shape, with its flame flickering. */
 .rocket { position: fixed; z-index: 30; width: 32px; height: 43px; color: var(--ink); pointer-events: none; }
@@ -237,11 +243,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   text-decoration: none;
   transition: background .15s;
 }
-.button:hover { background: var(--button-hover); }
+@media (hover: hover) { .button:hover { background: var(--button-hover); } }
 .button.quiet { background: var(--mist); color: var(--ink); }
-.button.quiet:hover { background: var(--mist-deep); }
+@media (hover: hover) { .button.quiet:hover { background: var(--mist-deep); } }
 .pill { display: inline-block; padding: 5px 16px; border-radius: 99px; background: var(--mist); font-size: 15px; font-weight: 500; text-decoration: none; transition: background .15s; }
-.pill:hover { background: var(--mist-deep); }
+@media (hover: hover) { .pill:hover { background: var(--mist-deep); } }
 .button:focus-visible, .pill:focus-visible, .tabs button:focus-visible { border-radius: 99px; }
 
 /* ---------- Sections ---------- */
@@ -317,7 +323,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* A link in the intro is a shade darker than the text, with a faint underline
    that darkens on hover. */
 .hero-intro a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: .22em; transition: text-decoration-color .15s; }
-.hero-intro a:hover { text-decoration-color: currentColor; }
+@media (hover: hover) { .hero-intro a:hover { text-decoration-color: currentColor; } }
 .hero .actions { grid-area: actions; }
 .stats { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; justify-self: center; gap: 8px 22px; grid-area: stats; font-size: 16px; font-weight: 500; color: var(--graphite); }
 .stats li { display: inline-flex; align-items: center; gap: 7px; }
@@ -421,7 +427,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tabs { display: none; flex-wrap: wrap; gap: 4px; margin-top: 28px; }
 .js .tabs { display: flex; }
 .tabs button { padding: 6px 16px; border-radius: 99px; font-size: 17px; color: var(--graphite); }
-.tabs button:hover { color: var(--ink); }
+@media (hover: hover) { .tabs button:hover { color: var(--ink); } }
 .tabs [aria-selected=true], .tabs [aria-selected=true]:hover { background: var(--ink); color: var(--paper); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 32px; }
 html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
@@ -438,11 +444,11 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 .repo { padding: 22px 0 26px; border-top: 1px solid var(--hair); }
 .repo:last-child { padding-bottom: 8px; }
 .repo-name { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; text-decoration: none; }
-.repo-name:hover { text-decoration: underline; }
+@media (hover: hover) { .repo-name:hover { text-decoration: underline; } }
 .repo p { max-width: 60ch; margin-top: 8px; font-size: 17px; color: var(--graphite); }
 .prs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .prs a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; background: var(--mist); font-size: 14px; font-weight: 500; text-decoration: none; transition: background .15s; }
-.prs a:hover { background: var(--mist-deep); }
+@media (hover: hover) { .prs a:hover { background: var(--mist-deep); } }
 .prs a::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #8250df; }
 .prs a.open::before { background: #1a7f37; }
 .prs a:focus-visible { border-radius: 99px; }
@@ -488,7 +494,7 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 
 .page { padding: clamp(48px, 6vw, 88px) var(--edge) 0; }
 .back { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; color: var(--graphite); text-decoration: none; }
-.back:hover { color: var(--ink); }
+@media (hover: hover) { .back:hover { color: var(--ink); } }
 .readme-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; align-items: start; margin-top: 28px; }
 .readme-head h1 { font-size: clamp(46px, 7vw, 92px); font-weight: 300; line-height: .98; letter-spacing: -.045em; overflow-wrap: anywhere; }
 .tagline { max-width: 26em; margin-top: 18px; font-size: clamp(19px, 1.8vw, 23px); color: var(--graphite); text-wrap: pretty; }
@@ -503,7 +509,8 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 .toc-title { margin-bottom: 10px; color: var(--graphite); }
 .toc ul { display: flex; flex-direction: column; gap: 6px; }
 .toc a { color: var(--graphite); text-decoration: none; }
-.toc a:hover, .toc a.here { color: var(--ink); }
+.toc a.here { color: var(--ink); }
+@media (hover: hover) { .toc a:hover { color: var(--ink); } }
 .synced { margin-top: 28px; font-size: 14px; color: var(--graphite); }
 .readme-empty { color: var(--graphite); }
 

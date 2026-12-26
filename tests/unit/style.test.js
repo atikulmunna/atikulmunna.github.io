@@ -66,3 +66,14 @@ describe('Typography and motion', () => {
     expect(block[1]).toMatch(/animation:\s*none\s*!important/);
   });
 });
+
+describe('Hover', () => {
+  test('hover effects only apply on devices that truly hover, so nothing stays lit after a tap', () => {
+    const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'style.css'), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/@media \(hover: hover\) \{[^\n]*\} \}/g, '')
+      .replace(/@media \(hover: hover\) \{\n[\s\S]*?\n\}/g, '');
+    const loose = css.split('\n').filter((line) => line.includes(':hover') && !line.includes('.tabs [aria-selected=true]'));
+    expect(loose).toEqual([]);
+  });
+});
