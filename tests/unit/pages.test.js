@@ -36,6 +36,12 @@ describe.each(['index.html', 'project.html', 'publications/chainattest.html', 'p
     });
   });
 
+  test('its site icons point at files that exist', () => {
+    const icons = [...parse(file).querySelectorAll('link[rel=icon], link[rel=apple-touch-icon]')];
+    expect(icons.length).toBeGreaterThan(1);
+    icons.forEach((link) => expect(fs.existsSync(path.join(ROOT, path.dirname(file), link.getAttribute('href')))).toBe(true));
+  });
+
   test('links within the site, and email links, stay in the same tab', () => {
     links.filter((a) => !otherSite(a)).forEach((a) => expect(a.hasAttribute('target')).toBe(false));
   });

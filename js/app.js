@@ -348,16 +348,62 @@ toTop.addEventListener('click', () => {
 
 /* ---------- Project tabs ---------- */
 
+// The areas switch like a macOS segmented control: a raised thumb springs to
+// the chosen area. The new area's cards glide in from the side you're heading
+// towards, and the section's height eases to fit them. Reduced motion switches
+// instantly.
 const tabs = $$('[role=tab]');
 if (tabs.length) {
-  const pick = (tab) => {
+  const list = tabs[0].parentElement;
+  const more = list.closest('.more') || list.parentElement;
+  const thumb = Object.assign(document.createElement('span'), { className: 'tabs-thumb' });
+  thumb.setAttribute('aria-hidden', 'true');
+  list.prepend(thumb);
+  const glide = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease';
+  let current = null;
+
+  const place = (tab, animate) => {
+    if (!animate) thumb.style.transition = 'none';
+    thumb.style.setProperty('--tx', `${tab.offsetLeft}px`);
+    thumb.style.setProperty('--tw', `${tab.offsetWidth}px`);
+    if (!animate) {
+      void thumb.offsetWidth;
+      thumb.style.transition = '';
+    }
+  };
+
+  const pick = (tab, animate = true) => {
+    const from = tabs.indexOf(current);
+    const to = tabs.indexOf(tab);
+    const before = more.offsetHeight;
     for (const t of tabs) {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     }
+    const moving = animate && current && current !== tab && !still.matches;
+    place(tab, moving);
+    // On a narrow screen the track scrolls: keep the chosen area in view.
+    if (list.scrollWidth > list.clientWidth && typeof list.scrollTo === 'function') {
+      list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: moving ? 'smooth' : 'auto' });
+    }
+    current = tab;
+    if (!moving || !tab.animate) return;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    const side = to > from ? 1 : -1;
+    $$('.card', panel).forEach((card, i) => card.animate([
+      { opacity: 0, transform: `translateX(${24 * side}px)`, filter: 'blur(4px)' },
+      { opacity: 1, transform: 'none', filter: 'blur(0)' },
+    ], { duration: 560, delay: Math.min(i, 8) * 30, easing: glide, fill: 'backwards' }));
+    const after = more.offsetHeight;
+    if (after !== before) {
+      more.style.overflow = 'clip';
+      more.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 480, easing: 'cubic-bezier(.3, .7, .2, 1)' })
+        .finished.then(() => { more.style.overflow = ''; }, () => { more.style.overflow = ''; });
+    }
   };
+
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => pick(tab));
     tab.addEventListener('keydown', (e) => {
@@ -369,6 +415,7 @@ if (tabs.length) {
       next.focus();
     });
   });
-  pick(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+  pick(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0], false);
+  addEventListener('resize', () => place(current, false));
+  document.fonts.ready.then(() => place(current, false));
 }
-

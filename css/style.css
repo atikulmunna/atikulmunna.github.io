@@ -469,11 +469,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .more { margin-top: clamp(96px, 11vw, 160px); }
 .more h3 { font-size: clamp(32px, 3.6vw, 46px); font-weight: 300; line-height: 1.05; letter-spacing: -.035em; }
-.tabs { display: none; flex-wrap: wrap; gap: 4px; margin-top: 28px; }
+/* The areas switch like a macOS segmented control: a grey track with a thumb
+   (black with light text on the light theme, lifted grey on the dark one) that
+   springs to the chosen area (js/app.js). On a narrow screen the
+   track scrolls sideways instead of wrapping. */
+.tabs { position: relative; display: none; width: fit-content; max-width: 100%; gap: 2px; margin-top: 28px; padding: 4px; border-radius: 99px; background: var(--mist); box-shadow: inset 0 0 0 .5px var(--hair); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
 .js .tabs { display: flex; }
-.tabs button { padding: 6px 16px; border-radius: 99px; font-size: 17px; color: var(--graphite); }
-@media (hover: hover) { .tabs button:hover { color: var(--ink); } }
-.tabs [aria-selected=true], .tabs [aria-selected=true]:hover { background: var(--ink); color: var(--paper); }
+.tabs button { position: relative; z-index: 1; flex: none; padding: 7px 16px; border-radius: 99px; font-size: 16px; white-space: nowrap; color: var(--graphite); transition: color .25s; }
+@media (hover: hover) { .tabs button:not([aria-selected=true]):hover { color: var(--ink); } }
+.tabs [aria-selected=true] { color: var(--paper); }
+:root[data-theme=dark] .tabs [aria-selected=true] { color: var(--ink); }
+.tabs-thumb { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: var(--tw, 0); translate: var(--tx, 0) 0; border-radius: 99px; background: var(--ink); box-shadow: 0 1px 3px rgb(20 24 32 / .2); transition: translate .5s var(--spring), width .5s var(--spring); pointer-events: none; }
+:root[data-theme=dark] .tabs-thumb { background: #3a3c41; box-shadow: 0 1px 3px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .08); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 32px; }
 html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 .card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 18px; border-top: 1px solid var(--hair); }
