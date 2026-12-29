@@ -528,6 +528,23 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
 .contact .actions { gap: 12px 16px; margin-top: 26px; }
 .contact-mail { font-size: 16px; color: var(--graphite); }
 .profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+/* LinkedIn and GitHub light up in their own colours under the pointer and on
+   keyboard focus: the hero buttons and contact pills fill with the brand
+   gradient, and the top-bar links take it as their text colour. */
+a[href*="linkedin.com"] { --brand-grad: linear-gradient(135deg, #004182, #0a66c2 45%, #378fe9); --brand-text: linear-gradient(135deg, #0a66c2, #378fe9); }
+a[href="https://github.com/atikulmunna"] { --brand-grad: linear-gradient(135deg, #6e40c9, #8957e5 50%, #a371f7); --brand-text: linear-gradient(135deg, #6e40c9, #a371f7); }
+:root[data-theme=dark] a[href*="linkedin.com"] { --brand-text: linear-gradient(135deg, #378fe9, #70b5f9); }
+:root[data-theme=dark] a[href="https://github.com/atikulmunna"] { --brand-text: linear-gradient(135deg, #a371f7, #d2a8ff); }
+:is(.hero .actions, .profiles) a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"]) { position: relative; isolation: isolate; transition: color .25s; }
+:is(.hero .actions, .profiles) a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"])::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--brand-grad); opacity: 0; transition: opacity .25s; }
+:is(.hero .actions, .profiles) a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"]):focus-visible { color: #fff; }
+:is(.hero .actions, .profiles) a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"]):focus-visible::before { opacity: 1; }
+.bar-links a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"]):focus-visible { background: var(--brand-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (hover: hover) {
+  :is(.hero .actions, .profiles) a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"]):hover { color: #fff; }
+  :is(.hero .actions, .profiles) a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"]):hover::before { opacity: 1; }
+  .bar-links a:is([href*="linkedin.com"], [href="https://github.com/atikulmunna"]):hover { background: var(--brand-text); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
+}
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: clamp(96px, 12vw, 160px) var(--edge) 40px; font-size: 16px; color: var(--graphite); }
 
 /* The link to the Mac apps site: its letters in a slowly flowing gradient of
@@ -539,7 +556,7 @@ html:not(.js) [role=tabpanel] + [role=tabpanel] .cards { margin-top: 40px; }
    stay vivid; the light theme uses deeper hues so every letter stays readable. */
 .rainbow { --r1: #c93400; --r2: #d30f45; --r3: #8944ab; --r4: #4b44d6; --r5: #0067c0; position: relative; isolation: isolate; overflow: hidden; background: var(--paper); color: #000; font-weight: 500; text-decoration: none; }
 :root[data-theme=dark] .rainbow { --r1: #ffa257; --r2: #ff6778; --r3: #bc82f3; --r4: #8d9fff; --r5: #64d2ff; color: #fff; }
-.rainbow::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; background: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1)); background: linear-gradient(90deg in oklch, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1)); mix-blend-mode: lighten; pointer-events: none; animation: rainbow 10s linear infinite; }
+.rainbow::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 300%; background: linear-gradient(90deg, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1)); background: linear-gradient(90deg in oklch, var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r1)); mix-blend-mode: lighten; pointer-events: none; animation: rainbow 4s linear infinite; }
 :root[data-theme=dark] .rainbow::after { mix-blend-mode: darken; }
 @keyframes rainbow { to { transform: translateX(-50%); } }
 
