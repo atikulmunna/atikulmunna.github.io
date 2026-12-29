@@ -575,8 +575,9 @@
         <div>
           <article class="repo">
             <a class="repo-name" href="https://github.com/roboflow/rf-detr" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>roboflow/rf-detr</a>
-            <p>Enabled strict mypy type checking across core modules and fixed a model-context bug that reinitialized the detection head against cleared weights, in this real-time detection transformer library.</p>
+            <p>Fixed misplaced segmentation masks in ExecuTorch exports on the Apple Neural Engine, raising Seg Nano mask AP from 31.9 to 45.4 on 500 COCO images. Shipped in release 1.14.2. Also added a clear error for resetting the detection head after a model’s weights are freed, and enabled strict mypy checking in four modules of this real-time detection library.</p>
             <ul class="prs">
+              <li><a href="https://github.com/roboflow/rf-detr/pull/1971" target="_blank" rel="noopener">#1971 merged</a></li>
               <li><a href="https://github.com/roboflow/rf-detr/pull/1270" target="_blank" rel="noopener">#1270 merged</a></li>
               <li><a href="https://github.com/roboflow/rf-detr/pull/1273" target="_blank" rel="noopener">#1273 merged</a></li>
               <li><a href="https://github.com/roboflow/rf-detr/pull/1283" target="_blank" rel="noopener">#1283 merged</a></li>
@@ -593,7 +594,7 @@
           </article>
           <article class="repo">
             <a class="repo-name" href="https://github.com/kornia/kornia" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>kornia/kornia</a>
-            <p>Added pose error metrics and AUC scoring to kornia.metrics, carrying a stalled contributor branch to completion and fixing silent-broadcast, threshold-truncation and NaN-propagation defects that produced out-of-range AUC values. Also replaced the keypoint API’s bare NotImplementedError raises with messages naming the supported alternative.</p>
+            <p>Added pose error metrics and AUC scoring to kornia.metrics, completing another contributor’s unfinished branch and fixing input-handling bugs that gave wrong scores. Also replaced bare NotImplementedError raises in the keypoint API with messages that explain what isn’t supported.</p>
             <ul class="prs">
               <li><a href="https://github.com/kornia/kornia/pull/3889" target="_blank" rel="noopener">#3889 merged</a></li>
               <li><a href="https://github.com/kornia/kornia/pull/5122" target="_blank" rel="noopener">#5122 merged</a></li>
@@ -601,19 +602,12 @@
           </article>
           <article class="repo">
             <a class="repo-name" href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>deepset-ai/haystack</a>
-            <p>Extended mypy checking from the library into the test suite across component directories, fixing list-invariance and protocol-narrowing failures, in this LLM orchestration framework.</p>
+            <p>Extended mypy checking to seven more test directories of this LLM orchestration framework, fixing the 92 type errors it surfaced.</p>
             <ul class="prs">
               <li><a href="https://github.com/deepset-ai/haystack/pull/12318" target="_blank" rel="noopener">#12318 merged</a></li>
               <li><a href="https://github.com/deepset-ai/haystack/pull/12319" target="_blank" rel="noopener">#12319 merged</a></li>
               <li><a href="https://github.com/deepset-ai/haystack/pull/12333" target="_blank" rel="noopener">#12333 merged</a></li>
               <li><a href="https://github.com/deepset-ai/haystack/pull/12354" target="_blank" rel="noopener">#12354 merged</a></li>
-            </ul>
-          </article>
-          <article class="repo">
-            <a class="repo-name" href="https://github.com/apache/airflow" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>apache/airflow</a>
-            <p>Fixed the Amazon provider’s GCSToS3Operator so match_glob filtering is validated after Jinja template rendering.</p>
-            <ul class="prs">
-              <li><a class="open" href="https://github.com/apache/airflow/pull/70723" target="_blank" rel="noopener">#70723 open</a></li>
             </ul>
           </article>
         </div>
